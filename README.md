@@ -8,6 +8,10 @@ It's a portfolio project. The aim was to show what a premium, custom Shopify bui
 
 ## Highlights
 
+| Product page | On a phone |
+|---|---|
+| ![Product page with spec highlights, strap options and caseback engraving](docs/screenshots/product.jpg) | ![The same product page at 390 px](docs/screenshots/mobile-product.jpg) |
+
 **A live watch in the hero.** The homepage watch is drawn in SVG and keeps real time: 8 beats a second like a 28,800 vph movement, with the date window showing today's date. On load the hands sweep to the current time instead of jumping, the watch pauses when scrolled out of view, and reduced-motion users get a once-a-minute update without the seconds hand.
 
 **Wrist fit and size guide.** Shoppers enter their wrist size and see the watch drawn to scale on their wrist, with a plain-language verdict based on lug-to-lug length, which matters more than case diameter. The size guide page reuses the same component, so you can try every case size on the same wrist.
@@ -15,6 +19,8 @@ It's a portfolio project. The aim was to show what a premium, custom Shopify bui
 ![Size guide: choosing a case size redraws the watch on your wrist](docs/screenshots/size-guide.jpg)
 
 **Compare up to three watches.** A compare tray follows you around the shop. The comparison fetches each watch's specs column from the server (Section Rendering API) and can hide the rows where every watch is the same.
+
+![Comparing three watches side by side; dots mark the specs that differ](docs/screenshots/compare.jpg)
 
 **Caseback engraving.** Up to 24 characters with a live circular preview in Roman or Italic, saved on the cart line as line item properties.
 
