@@ -178,7 +178,8 @@
     "topics": "Topics",
     "show_hero_image": "Show collection image",
     "tile_position": "Show after product number",
-    "always_show_password": "Always show password field"
+    "always_show_password": "Always show password field",
+    "show_author": "Show author"
   },
   "options": {
     "alignment": {

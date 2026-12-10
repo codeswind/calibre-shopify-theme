@@ -16,7 +16,7 @@
       {{ 'blog.reading_time' | t: count: minutes }}
     </p>
     <h1 class="article__title">{{ article.title | escape }}</h1>
-    {%- if article.author != blank -%}
+    {%- if section.settings.show_author and article.author != blank -%}
       <p class="article__author">{{ 'blog.by_author' | t: author: article.author }}</p>
     {%- endif -%}
   </header>
@@ -225,6 +225,13 @@
 {% schema %}
 {
   "name": "t:general.article",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:labels.show_author",
+      "default": false
+    }
+  ]
 }
 {% endschema %}
