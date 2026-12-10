@@ -1,0 +1,119 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "fallback_asset": "photo-atelier-regulating.jpg",
+        "focus": "center",
+        "height": "medium",
+        "overlay": 55,
+        "heading": "Care and service",
+        "text": "<p>A mechanical watch can run for generations. Here's how to keep yours running beautifully.</p>"
+      }
+    },
+    "steps": {
+      "type": "process-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Book",
+            "fallback_asset": "photo-bench-tools.jpg",
+            "text": "<p>Request a service online or at a boutique. We send an insured shipping kit.</p>",
+            "duration": "Same day"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Assess",
+            "fallback_asset": "photo-pocket-movement.jpg",
+            "text": "<p>A watchmaker opens the watch, tests it and sends you a fixed quote before any work begins.</p>",
+            "duration": "3 working days"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Service",
+            "fallback_asset": "photo-atelier-hands.jpg",
+            "text": "<p>The movement is taken apart, cleaned, lubricated, reassembled and regulated. Seals are replaced.</p>",
+            "duration": "3–4 weeks"
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Return",
+            "fallback_asset": "photo-atelier-screw.jpg",
+            "text": "<p>Tested for 7 days, then returned insured with a two-year service warranty.</p>",
+            "duration": "1 week"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "How a service works",
+        "text": "<p>Every five to seven years. The first one is complimentary.</p>"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "a": {
+          "type": "question",
+          "settings": {
+            "question": "How should I wind a hand-wound watch?",
+            "answer": "<p>Turn the crown clockwise about 30 times each morning until you feel resistance. Never force it past that point.</p>"
+          }
+        },
+        "b": {
+          "type": "question",
+          "settings": {
+            "question": "Can I wear it in the shower?",
+            "answer": "<p>Only if it's rated 100 m or more. Hot water and steam can age the seals, so we suggest taking it off.</p>"
+          }
+        },
+        "c": {
+          "type": "question",
+          "settings": {
+            "question": "How do I keep it near magnets?",
+            "answer": "<p>Keep it a few centimetres away from speakers, phone cases with magnets and laptop lids. If it suddenly gains minutes a day, we can demagnetise it for free.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "heading": "Everyday care",
+        "structured_data": true
+      }
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Request a service",
+        "text": "<p>Tell us the model and what you've noticed. We'll reply with a kit and next steps.</p>",
+        "topics": "Full service\nRepair\nStrap or bracelet\nSomething else"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "steps",
+    "faq",
+    "contact"
+  ]
+}

@@ -1,0 +1,116 @@
+<div class="locations color-{{ section.settings.color_scheme }} full-width">
+  <div class="locations__inner section-spacing">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="locations__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <ul class="locations__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign fallback = block.settings.fallback_asset | strip -%}
+        <li class="locations__item" {{ block.shopify_attributes }}>
+          <div class="locations__media">
+            {%- if block.settings.image -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', alt: block.settings.image.alt }}
+            {%- elsif fallback != blank -%}
+              <img src="{{ fallback | asset_url }}" alt="" width="1800" height="1200" loading="lazy">
+            {%- endif -%}
+          </div>
+          <h3 class="h3">{{ block.settings.city | escape }}</h3>
+          <address class="locations__address">{{ block.settings.address | newline_to_br }}</address>
+          {%- if block.settings.hours != blank -%}
+            <p class="locations__hours text-subtle">{{ block.settings.hours | newline_to_br }}</p>
+          {%- endif -%}
+          <p class="locations__links">
+            {%- if block.settings.phone != blank -%}
+              <a href="tel:{{ block.settings.phone | remove: ' ' }}">{{ block.settings.phone | escape }}</a>
+            {%- endif -%}
+            {%- assign map_query = block.settings.address | strip_newlines | url_encode -%}
+            <a href="https://www.google.com/maps/search/?api=1&query={{ map_query }}" target="_blank" rel="noopener">
+              {{- 'sections.locations.directions' | t -}}
+              <span class="visually-hidden">{{ 'accessibility.new_window' | t }}</span>
+            </a>
+          </p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .locations__inner {
+    width: min(100% - 2 * var(--page-margin), var(--page-width));
+    margin-inline: auto;
+  }
+
+  .locations__heading {
+    margin-bottom: 2.5rem;
+  }
+
+  .locations__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 2.5rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .locations__media {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    background: var(--color-surface);
+  }
+
+  .locations__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
+
+  .locations__address {
+    margin-top: 0.5rem;
+    font-style: normal;
+    line-height: 1.6;
+  }
+
+  .locations__hours {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .locations__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.locations",
+  "tag": "section",
+  "class": "section-locations",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading", "default": "Our boutiques" }
+  ],
+  "blocks": [
+    {
+      "type": "location",
+      "name": "t:general.location",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "t:labels.image" },
+        { "type": "text", "id": "fallback_asset", "label": "t:labels.fallback_asset", "info": "t:info.fallback_asset" },
+        { "type": "text", "id": "city", "label": "t:labels.city", "default": "City" },
+        { "type": "textarea", "id": "address", "label": "t:labels.address" },
+        { "type": "textarea", "id": "hours", "label": "t:labels.hours" },
+        { "type": "text", "id": "phone", "label": "t:labels.phone" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:general.locations", "blocks": [{ "type": "location" }] }]
+}
+{% endschema %}

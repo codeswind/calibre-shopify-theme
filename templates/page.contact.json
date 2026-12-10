@@ -1,0 +1,74 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "fallback_asset": "photo-bench-flatlay.jpg",
+        "focus": "center",
+        "height": "medium",
+        "overlay": 55,
+        "heading": "Talk to a watchmaker",
+        "text": "<p>Questions about a watch, an order or a service? We reply within one working day.</p>"
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Write to us",
+        "text": "<p>Or call any boutique during opening hours.</p>",
+        "topics": "An order\nService or repair\nA watch I'm considering\nSomething else"
+      }
+    },
+    "boutiques": {
+      "type": "locations",
+      "blocks": {
+        "colombo": {
+          "type": "location",
+          "settings": {
+            "city": "Colombo",
+            "fallback_asset": "photo-bench-wide.jpg",
+            "address": "42 Flower Road\nColombo 07",
+            "hours": "Tue–Sat 10:00–19:00\nSun 12:00–17:00",
+            "phone": "+94 11 000 0000"
+          }
+        },
+        "geneva": {
+          "type": "location",
+          "settings": {
+            "city": "Geneva",
+            "fallback_asset": "photo-bench-tools.jpg",
+            "address": "12 Rue du Rhône\n1204 Genève",
+            "hours": "Mon–Sat 10:00–18:30",
+            "phone": "+41 22 000 00 00"
+          }
+        },
+        "london": {
+          "type": "location",
+          "settings": {
+            "city": "London",
+            "fallback_asset": "photo-bench-flatlay.jpg",
+            "address": "8 Burlington Gardens\nLondon W1S",
+            "hours": "Mon–Sat 10:00–18:00",
+            "phone": "+44 20 0000 0000"
+          }
+        }
+      },
+      "block_order": [
+        "colombo",
+        "geneva",
+        "london"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "heading": "Our boutiques"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "form",
+    "boutiques"
+  ]
+}

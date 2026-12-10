@@ -1,0 +1,228 @@
+{% comment %}
+  Journal article: wide image, a readable text measure, reading time and
+  related articles from the same journal. Comments keep Shopify's own form.
+{% endcomment %}
+
+{%- liquid
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200 | at_least: 1
+-%}
+
+<article class="article section-spacing">
+  <header class="article__header">
+    <p class="article__meta text-subtle">
+      {{ article.published_at | time_tag: format: 'date' }}
+      <span aria-hidden="true">/</span>
+      {{ 'blog.reading_time' | t: count: minutes }}
+    </p>
+    <h1 class="article__title">{{ article.title | escape }}</h1>
+    {%- if article.author != blank -%}
+      <p class="article__author">{{ 'blog.by_author' | t: author: article.author }}</p>
+    {%- endif -%}
+  </header>
+
+  {%- if article.image -%}
+    <div class="article__image">
+      {{ article.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 1200px) 1200px, 100vw', alt: article.image.alt }}
+    </div>
+  {%- endif -%}
+
+  <div class="article__content rte">{{ article.content }}</div>
+
+  {%- if article.tags.size > 0 -%}
+    <ul class="chips article__tags" role="list">
+      {%- for tag in article.tags -%}
+        <li><a class="chip" href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if blog.comments_enabled? -%}
+    <section class="article__comments" id="comments" aria-labelledby="CommentsHeading">
+      <h2 class="h3" id="CommentsHeading">{{ 'blog.article_comments' | t }}</h2>
+      {%- paginate article.comments by 10 -%}
+        <ul class="article__comment-list" role="list">
+          {%- for comment in article.comments -%}
+            <li class="article__comment">
+              <p class="article__comment-author">{{ comment.author | escape }}</p>
+              <p class="text-subtle article__comment-date">{{ comment.created_at | time_tag: format: 'date' }}</p>
+              <div class="rte">{{ comment.content }}</div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.pages > 1 -%}{{ paginate | default_pagination: anchor: 'comments' }}{%- endif -%}
+      {%- endpaginate -%}
+
+      {%- form 'new_comment', article, class: 'article__comment-form' -%}
+        <h3 class="h4">{{ 'blog.comment_form_title' | t }}</h3>
+        {%- if form.errors -%}<div role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        {%- if form.posted_successfully? -%}<p role="status">{{ 'blog.comment_posted' | t }}</p>{%- endif -%}
+        <div class="article__field">
+          <label class="field__label" for="CommentAuthor">{{ 'blog.comment_form_name' | t }}</label>
+          <input class="field__input" type="text" name="comment[author]" id="CommentAuthor" value="{{ form.author | escape }}" autocomplete="name" required>
+        </div>
+        <div class="article__field">
+          <label class="field__label" for="CommentEmail">{{ 'blog.comment_form_email' | t }}</label>
+          <input class="field__input" type="email" name="comment[email]" id="CommentEmail" value="{{ form.email | escape }}" autocomplete="email" required>
+        </div>
+        <div class="article__field">
+          <label class="field__label" for="CommentBody">{{ 'blog.comment_form_body' | t }}</label>
+          <textarea class="field__input" name="comment[body]" id="CommentBody" rows="5" required>{{ form.body | escape }}</textarea>
+        </div>
+        <button class="button" type="submit">{{ 'blog.comment_form_submit' | t }}</button>
+      {%- endform -%}
+    </section>
+  {%- endif -%}
+</article>
+
+{%- comment -%} Related: other articles from this journal, newest first {%- endcomment -%}
+{%- assign shown = 0 -%}
+{%- capture related -%}
+  {%- for other in blog.articles -%}
+    {%- if other.id != article.id and shown < 3 -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li class="related-article">
+        <a href="{{ other.url }}">
+          {%- if other.image -%}
+            {{ other.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', alt: '' }}
+          {%- endif -%}
+          <span class="related-article__title h4">{{ other.title | escape }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+  <aside class="related section-spacing" aria-labelledby="RelatedHeading">
+    <h2 class="h3" id="RelatedHeading">{{ 'blog.related' | t }}</h2>
+    <ul class="related__grid" role="list">{{ related }}</ul>
+  </aside>
+{%- endif -%}
+
+{% stylesheet %}
+  .article__header,
+  .article__content,
+  .article__tags,
+  .article__comments {
+    width: min(100%, 42rem);
+    margin-inline: auto;
+  }
+
+  .article__meta {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .article__author {
+    margin-top: 1rem;
+    color: var(--color-subtle);
+  }
+
+  .article__image {
+    margin-block: 3rem;
+    width: min(100%, 75rem);
+    margin-inline: auto;
+  }
+
+  .article__image img {
+    width: 100%;
+    height: auto;
+    mix-blend-mode: normal;
+  }
+
+  /* Long-form reading: larger type, generous leading, ~70 characters per line */
+  .article__content {
+    font-size: 1.15rem;
+    line-height: 1.8;
+  }
+
+  .article__content h2,
+  .article__content h3 {
+    margin-top: 2.5rem;
+  }
+
+  .article__content img {
+    margin-block: 2rem;
+    mix-blend-mode: normal;
+  }
+
+  .article__content blockquote {
+    margin: 2.5rem 0;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--color-accent);
+    font-family: var(--font-heading--family);
+    font-size: 1.6rem;
+    line-height: 1.35;
+  }
+
+  .article__tags {
+    margin-top: 2.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .article__comments {
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .article__comment-list {
+    margin: 1.5rem 0 2.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .article__comment {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .article__comment-author {
+    font-weight: 500;
+  }
+
+  .article__comment-date {
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .article__comment-form,
+  .article__field {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .article__comment-form {
+    gap: 1.25rem;
+  }
+
+  .related__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 2rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .related-article a {
+    display: grid;
+    gap: 1rem;
+    text-decoration: none;
+  }
+
+  .related-article img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.article",
+  "settings": []
+}
+{% endschema %}

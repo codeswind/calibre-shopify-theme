@@ -1,0 +1,152 @@
+{% doc %}
+  Renders a watch's technical specifications.
+
+  Each value is read from the product metafield `custom.<key>` first. When that is
+  empty it falls back to a product tag written as `spec_<key>:<value>`, which is how
+  the demo CSV import carries specs without metafield definitions.
+
+  @param {product} product - The watch
+  @param {string} [layout] - 'highlights' (three key figures), 'table' (full sheet, default) or 'compare' (one value per row, for the compare table)
+
+  @example
+  {% render 'watch-specs', product: product, layout: 'highlights' %}
+  {% render 'watch-specs', product: product %}
+{% enddoc %}
+
+{%- liquid
+  assign layout = layout | default: 'table'
+  if layout == 'highlights'
+    assign groups = 'highlights:case,power_reserve,water' | split: '|'
+  else
+    assign groups = 'movement:movement,calibre,power_reserve,frequency|case:case,thickness,lug_to_lug,lug_width,water,crystal,case_material|details:complication,edition' | split: '|'
+  endif
+-%}
+
+{%- capture rows -%}
+  {%- for group in groups -%}
+    {%- assign group_name = group | split: ':' | first -%}
+    {%- assign keys = group | split: ':' | last | split: ',' -%}
+    {%- capture group_rows -%}
+      {%- for key in keys -%}
+        {%- liquid
+          assign value = product.metafields.custom[key].value
+          if value == blank
+            assign prefix = 'spec_' | append: key | append: ':'
+            for tag in product.tags
+              assign head = tag | slice: 0, prefix.size
+              if head == prefix
+                assign value = tag | remove_first: prefix
+                break
+              endif
+            endfor
+          endif
+          assign label_key = 'products.specs.' | append: key
+        -%}
+        {%- if layout == 'compare' -%}
+          <div class="watch-specs__cell" data-spec="{{ key }}">{{ value | default: '–' | escape }}</div>
+        {%- elsif value != blank -%}
+          {%- if layout == 'highlights' -%}
+            <div class="watch-specs__figure">
+              <dt class="watch-specs__figure-label">{{ label_key | t }}</dt>
+              <dd class="watch-specs__figure-value">{{ value | escape }}</dd>
+            </div>
+          {%- else -%}
+            <div class="watch-specs__row">
+              <dt>{{ label_key | t }}</dt>
+              <dd class="tabular">{{ value | escape }}</dd>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if group_rows != blank -%}
+      {%- if layout == 'table' -%}
+        {%- assign group_key = 'products.specs.group_' | append: group_name -%}
+        <div class="watch-specs__group">
+          <h3 class="watch-specs__group-title">{{ group_key | t }}</h3>
+          <dl class="watch-specs__table">{{ group_rows }}</dl>
+        </div>
+      {%- elsif layout == 'highlights' -%}
+        <dl class="watch-specs__highlights">{{ group_rows }}</dl>
+      {%- else -%}
+        {{ group_rows }}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if rows != blank -%}
+  {%- if layout == 'table' -%}
+    <div class="watch-specs">{{ rows }}</div>
+  {%- else -%}
+    {{ rows }}
+  {%- endif -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .watch-specs {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .watch-specs__group-title {
+    font-family: var(--font-primary--family);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.25rem;
+  }
+
+  .watch-specs__table {
+    margin: 0;
+  }
+
+  /* Hairlines here separate data rows, so they carry information */
+  .watch-specs__row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 2fr) 3fr;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .watch-specs__row dt {
+    color: var(--color-subtle);
+  }
+
+  .watch-specs__row dd {
+    margin: 0;
+  }
+
+  .watch-specs__highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 1.5rem 0 0;
+    border-block: 1px solid var(--color-border);
+  }
+
+  .watch-specs__figure {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.15rem;
+    padding: 1rem 0.75rem 1rem 0;
+  }
+
+  .watch-specs__figure + .watch-specs__figure {
+    padding-left: 1rem;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .watch-specs__figure-value {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: 1.75rem;
+    line-height: 1.1;
+    font-variant-numeric: lining-nums;
+  }
+
+  .watch-specs__figure-label {
+    font-size: 0.8rem;
+    color: var(--color-subtle);
+  }
+{% endstylesheet %}

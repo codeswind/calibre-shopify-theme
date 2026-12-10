@@ -1,0 +1,446 @@
+{%- liquid
+  assign uid = 'hw-' | append: section.id
+  assign caption_template = 'sections.hero_watch.local_time_html' | t: city: '__CITY__'
+-%}
+
+<div
+  class="hero-watch color-{{ section.settings.color_scheme }} full-width"
+  style="--dial: {{ section.settings.dial_color }}; --dial-ink: {{ section.settings.dial_ink }};"
+>
+  <div class="hero-watch__inner">
+    <div class="hero-watch__copy">
+      {%- if section.settings.heading != blank -%}
+        <h1 class="hero-watch__heading">{{ section.settings.heading | escape }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="hero-watch__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+      <div class="hero-watch__actions">
+        {%- if section.settings.button_label != blank -%}
+          <a class="button button--accent" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button_2_label != blank -%}
+          <a class="button button--outline" href="{{ section.settings.button_2_link | default: '#' }}">
+            {{- section.settings.button_2_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <figure class="hero-watch__figure">
+      <live-watch class="hero-watch__watch" data-caption="{{ caption_template | escape }}">
+        <svg viewBox="0 0 600 640" role="img" aria-labelledby="{{ uid }}-title" focusable="false">
+          <title id="{{ uid }}-title">{{ 'sections.hero_watch.watch_label' | t }}</title>
+          <defs>
+            <linearGradient id="{{ uid }}-case" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fbfbfc"/>
+              <stop offset=".35" stop-color="#d4d8dd"/>
+              <stop offset=".55" stop-color="#8e959d"/>
+              <stop offset=".78" stop-color="#eceef0"/>
+              <stop offset="1" stop-color="#6f767e"/>
+            </linearGradient>
+            <linearGradient id="{{ uid }}-side" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8e959d"/>
+              <stop offset=".5" stop-color="#fbfbfc"/>
+              <stop offset="1" stop-color="#6f767e"/>
+            </linearGradient>
+            <radialGradient id="{{ uid }}-dome" cx=".5" cy=".42" r=".62">
+              <stop offset="0" stop-color="#fff" stop-opacity=".14"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+            </radialGradient>
+            <radialGradient id="{{ uid }}-glare" cx=".3" cy=".22" r=".7">
+              <stop offset="0" stop-color="#fff" stop-opacity=".3"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity=".04"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="{{ uid }}-blur" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="18"/>
+            </filter>
+          </defs>
+
+          <ellipse cx="318" cy="352" rx="236" ry="226" fill="#000" opacity=".4" filter="url(#{{ uid }}-blur)"/>
+
+          {%- comment -%} Lugs and crown {%- endcomment -%}
+          <g fill="url(#{{ uid }}-side)">
+            <rect x="164" y="58" width="34" height="120" rx="14"/>
+            <rect x="402" y="58" width="34" height="120" rx="14"/>
+            <rect x="164" y="422" width="34" height="120" rx="14"/>
+            <rect x="402" y="422" width="34" height="120" rx="14"/>
+            <rect x="520" y="270" width="46" height="60" rx="10"/>
+          </g>
+          <g stroke="#000" stroke-opacity=".25" stroke-width="2">
+            {%- for i in (0..6) -%}
+              {%- assign y = i | times: 7 | plus: 278 -%}
+              <line x1="552" y1="{{ y }}" x2="566" y2="{{ y }}"/>
+            {%- endfor -%}
+          </g>
+
+          <circle cx="300" cy="300" r="236" fill="url(#{{ uid }}-case)"/>
+          <circle cx="300" cy="300" r="222" fill="url(#{{ uid }}-side)" opacity=".75"/>
+          <circle cx="300" cy="300" r="206" class="hero-watch__dial"/>
+
+          {%- comment -%} Sunburst finish {%- endcomment -%}
+          <g class="hero-watch__sunburst">
+            {%- for i in (0..89) -%}
+              <line x1="300" y1="300" x2="300" y2="96" transform="rotate({{ i | times: 4 }} 300 300)"/>
+            {%- endfor -%}
+          </g>
+          <circle cx="300" cy="300" r="206" fill="url(#{{ uid }}-dome)"/>
+
+          {%- comment -%} Minute track and hour batons {%- endcomment -%}
+          <g class="hero-watch__ink">
+            {%- for i in (0..59) -%}
+              {%- assign is_hour = i | modulo: 5 -%}
+              {%- if is_hour != 0 -%}
+                <rect x="299" y="102" width="2" height="10" transform="rotate({{ i | times: 6 }} 300 300)"/>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- for i in (1..11) -%}
+              {%- if i != 3 -%}
+                <rect x="294" y="112" width="12" height="42" rx="1.5" transform="rotate({{ i | times: 30 }} 300 300)"/>
+              {%- endif -%}
+            {%- endfor -%}
+            <rect x="283" y="112" width="12" height="48" rx="1.5"/>
+            <rect x="305" y="112" width="12" height="48" rx="1.5"/>
+          </g>
+
+          <text x="300" y="214" class="hero-watch__brand" text-anchor="middle">{{ section.settings.dial_text | escape }}</text>
+          <text x="300" y="410" class="hero-watch__sub" text-anchor="middle">{{ 'sections.hero_watch.dial_movement' | t }}</text>
+
+          {%- comment -%} Date window at 3 o'clock: filled in with today's date {%- endcomment -%}
+          <rect x="404" y="284" width="44" height="32" fill="#f6f6f4" stroke="#8b9096" stroke-width="2"/>
+          <text x="426" y="308" class="hero-watch__date" text-anchor="middle" data-date>10</text>
+
+          {%- comment -%} Hands start at 10:10 and sweep to the visitor's time {%- endcomment -%}
+          <g class="hero-watch__hand" data-hand="hour" data-angle="304.8" style="transform: rotate(304.8deg)">
+            <path d="M300 168 L311 282 L306 322 L294 322 L289 282 Z" fill="currentColor"/>
+            <path d="M300 168 L311 282 L306 322 L300 322 Z" fill="#000" opacity=".22"/>
+          </g>
+          <g class="hero-watch__hand" data-hand="minute" data-angle="57.6" style="transform: rotate(57.6deg)">
+            <path d="M300 104 L309 270 L305 326 L295 326 L291 270 Z" fill="currentColor"/>
+            <path d="M300 104 L309 270 L305 326 L300 326 Z" fill="#000" opacity=".22"/>
+          </g>
+          {%- if section.settings.show_seconds -%}
+            <g class="hero-watch__hand hero-watch__seconds" data-hand="second" data-angle="216" style="transform: rotate(216deg)">
+              <rect x="298.5" y="100" width="3" height="250"/>
+              <circle cx="300" cy="344" r="9"/>
+            </g>
+          {%- endif -%}
+          <circle cx="300" cy="300" r="9" class="hero-watch__cap"/>
+          <circle cx="300" cy="300" r="206" fill="url(#{{ uid }}-glare)"/>
+        </svg>
+      </live-watch>
+      {%- if section.settings.show_caption -%}
+        <figcaption class="hero-watch__caption" data-watch-caption aria-live="off"></figcaption>
+      {%- endif -%}
+    </figure>
+  </div>
+</div>
+
+{% stylesheet %}
+  .hero-watch {
+    position: relative;
+    overflow: hidden;
+    background-image: radial-gradient(
+      circle at 72% 48%,
+      color-mix(in srgb, var(--color-foreground) 12%, transparent),
+      transparent 55%
+    );
+  }
+
+  .hero-watch__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+    width: min(100% - 2 * var(--page-margin), var(--page-width));
+    min-height: min(92svh, 56rem);
+    margin-inline: auto;
+    padding-block: 3rem 4rem;
+  }
+
+  .hero-watch__figure {
+    order: -1;
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+  }
+
+  .hero-watch__watch {
+    display: block;
+    width: min(78vw, 22rem);
+    color: var(--dial-ink);
+  }
+
+  .hero-watch__heading {
+    max-width: 14ch;
+  }
+
+  .hero-watch__text {
+    max-width: 34rem;
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: color-mix(in srgb, var(--color-foreground) 78%, transparent);
+  }
+
+  .hero-watch__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .hero-watch__caption {
+    min-height: 1.5em;
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--color-foreground) 65%, transparent);
+    text-align: center;
+  }
+
+  .hero-watch__dial {
+    fill: var(--dial);
+  }
+
+  .hero-watch__sunburst line {
+    stroke: #fff;
+    stroke-opacity: 0.05;
+    stroke-width: 3;
+  }
+
+  .hero-watch__sunburst line:nth-child(even) {
+    stroke: #000;
+  }
+
+  .hero-watch__ink {
+    fill: var(--dial-ink);
+  }
+
+  .hero-watch__brand {
+    font-family: var(--font-heading--family);
+    font-size: 30px;
+    letter-spacing: 6px;
+    fill: var(--dial-ink);
+  }
+
+  .hero-watch__sub {
+    font-family: var(--font-primary--family);
+    font-size: 12px;
+    letter-spacing: 4px;
+    fill: var(--dial-ink);
+    opacity: 0.75;
+  }
+
+  .hero-watch__date {
+    font-family: var(--font-primary--family);
+    font-weight: 600;
+    font-size: 20px;
+    fill: #1e2226;
+  }
+
+  .hero-watch__hand {
+    transform-box: view-box;
+    transform-origin: 300px 300px;
+  }
+
+  .hero-watch__seconds,
+  .hero-watch__cap {
+    fill: var(--color-accent);
+  }
+
+  /* The one orchestrated moment: on load the hands are "set" from 10:10 to the visitor's time */
+  live-watch.is-setting .hero-watch__hand {
+    transition: transform 1.6s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-watch__seconds {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .hero-watch__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4rem;
+      padding-block: 4rem;
+    }
+
+    .hero-watch__figure {
+      order: 0;
+    }
+
+    .hero-watch__watch {
+      width: min(40vw, 36rem);
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  /**
+   * <live-watch>: keeps the hero watch on the visitor's local time.
+   * The seconds hand advances in eighths of a second, like a 28,800 vph automatic,
+   * instead of the once-a-second tick of a quartz watch.
+   */
+  class LiveWatch extends HTMLElement {
+    static BEATS_PER_SECOND = 8;
+
+    connectedCallback() {
+      this.hands = {
+        hour: this.querySelector('[data-hand="hour"]'),
+        minute: this.querySelector('[data-hand="minute"]'),
+        second: this.querySelector('[data-hand="second"]'),
+      };
+      this.dateEl = this.querySelector('[data-date]');
+      this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.renderCaption();
+
+      if (!this.reducedMotion) {
+        this.classList.add('is-setting');
+        setTimeout(() => this.classList.remove('is-setting'), 1700);
+      }
+
+      // Only run while on screen: no timers burning battery below the fold
+      this.observer = new IntersectionObserver(([entry]) => {
+        this.visible = entry.isIntersecting;
+        if (this.visible) this.tick();
+        else clearTimeout(this.timer);
+      });
+      this.observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      clearTimeout(this.timer);
+      this.observer?.disconnect();
+    }
+
+    tick() {
+      clearTimeout(this.timer);
+      const now = new Date();
+      const beat = 1000 / LiveWatch.BEATS_PER_SECOND;
+      const ms = Math.floor(now.getMilliseconds() / beat) * beat;
+      const seconds = now.getSeconds() + ms / 1000;
+      const minutes = now.getMinutes() + seconds / 60;
+      const hours = (now.getHours() % 12) + minutes / 60;
+
+      // Keep angles increasing past 360° so a transition never spins backwards
+      this.turn('hour', hours * 30);
+      this.turn('minute', minutes * 6);
+      this.turn('second', seconds * 6);
+      if (this.dateEl) this.dateEl.textContent = String(now.getDate());
+
+      if (!this.visible) return;
+      const delay = this.reducedMotion ? (60 - now.getSeconds()) * 1000 : beat - (now.getMilliseconds() % beat);
+      this.timer = setTimeout(() => this.tick(), delay);
+    }
+
+    turn(name, degrees) {
+      const hand = this.hands[name];
+      if (!hand) return;
+      const previous = Number(hand.dataset.angle ?? degrees);
+      let next = degrees;
+      while (next < previous - 180) next += 360;
+      hand.dataset.angle = String(next);
+      hand.style.transform = `rotate(${next}deg)`;
+    }
+
+    renderCaption() {
+      const caption = this.closest('figure')?.querySelector('[data-watch-caption]');
+      if (!caption) return;
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      const city = zone.split('/').pop().replace(/_/g, ' ');
+      if (city) caption.textContent = this.dataset.caption.replace('__CITY__', city);
+    }
+  }
+
+  if (!customElements.get('live-watch')) customElements.define('live-watch', LiveWatch);
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:general.hero_watch",
+  "tag": "section",
+  "class": "section-hero-watch",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Mechanical watches, regulated by hand"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>Every Halvard is assembled at a single bench in our atelier and tested for 21 days before it leaves us.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label",
+      "default": "Explore the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "t:labels.button_2_label",
+      "default": "Book a private viewing"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "t:labels.button_2_link"
+    },
+    {
+      "type": "header",
+      "content": "t:general.watch"
+    },
+    {
+      "type": "text",
+      "id": "dial_text",
+      "label": "t:labels.dial_text",
+      "default": "HALVARD"
+    },
+    {
+      "type": "color",
+      "id": "dial_color",
+      "label": "t:labels.dial_color",
+      "default": "#E3E4E2"
+    },
+    {
+      "type": "color",
+      "id": "dial_ink",
+      "label": "t:labels.dial_ink",
+      "default": "#1E2226"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_seconds",
+      "label": "t:labels.show_seconds",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_caption",
+      "label": "t:labels.show_caption",
+      "info": "t:info.show_caption",
+      "default": true
+    }
+  ],
+  "presets": [{ "name": "t:general.hero_watch" }]
+}
+{% endschema %}

@@ -1,0 +1,21 @@
+{
+  "type": "footer",
+  "name": "t:general.footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": { "type": "menu", "settings": { "title": "Shop", "menu": "main-menu" } },
+        "help": { "type": "menu", "settings": { "title": "Help", "menu": "footer" } }
+      },
+      "block_order": ["shop", "help"],
+      "settings": {
+        "heading": "Letters from the atelier",
+        "text": "<p>New references, limited editions and atelier news. Four letters a year.</p>",
+        "show_newsletter": true,
+        "show_payment_icons": true
+      }
+    }
+  },
+  "order": ["footer"]
+}

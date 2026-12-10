@@ -1,0 +1,77 @@
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "blocks": {
+        "specs": {
+          "type": "specs",
+          "settings": {
+            "heading": "Specifications",
+            "open": true
+          }
+        },
+        "engraving": {
+          "type": "engraving",
+          "settings": {
+            "max_chars": 20,
+            "required_tag": "Watches"
+          }
+        },
+        "fit": {
+          "type": "wrist_fit",
+          "settings": {
+            "heading": "How it fits",
+            "open": false
+          }
+        },
+        "delivery": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Delivery and returns",
+            "content": "<p>Every watch ships insured and must be signed for. If it isn't right, return it unworn within 30 days for a full refund. Engraved watches can't be returned.</p>"
+          }
+        },
+        "warranty": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Warranty and service",
+            "content": "<p>Five-year international warranty on every movement. We recommend a full service every five to seven years; the first one is on us.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "specs",
+        "engraving",
+        "fit",
+        "delivery",
+        "warranty"
+      ],
+      "settings": {
+        "show_vendor": true,
+        "show_description": true,
+        "show_dynamic_checkout": true,
+        "show_sticky_bar": true
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Also from the atelier",
+        "limit": 4
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "heading": "Recently viewed",
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations",
+    "recent"
+  ]
+}

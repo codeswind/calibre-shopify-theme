@@ -1,0 +1,39 @@
+{%- comment -%}
+  Not placed on any template. The compare tray requests it through the Section
+  Rendering API (/products/<handle>?section_id=compare-column) so each column is
+  rendered on the server with the same spec logic as the product page.
+{%- endcomment -%}
+
+{%- liquid
+  assign spec_keys = 'movement,calibre,power_reserve,frequency,case,thickness,lug_to_lug,lug_width,water,crystal,case_material,complication,edition' | split: ','
+  assign image_alt = product.featured_media.alt | default: product.title
+  assign min_price = product.price_min | money
+-%}
+
+<div data-compare-product data-handle="{{ product.handle }}">
+  <a href="{{ product.url }}" data-compare-link>
+    {{- product.featured_media.preview_image | image_url: width: 480 | image_tag: loading: 'lazy', alt: image_alt, data-compare-image: true -}}
+  </a>
+  <p data-compare-title>{{ product.title | escape }}</p>
+  <p data-compare-price>
+    {%- if product.price_varies -%}
+      {{- 'products.price.from_html' | t: price: min_price -}}
+    {%- else -%}
+      {{- product.price | money -}}
+    {%- endif -%}
+  </p>
+  <div data-compare-specs>{% render 'watch-specs', product: product, layout: 'compare' %}</div>
+  <div data-compare-labels hidden>
+    {%- for key in spec_keys -%}
+      {%- assign label_key = 'products.specs.' | append: key -%}
+      <span data-label="{{ key }}">{{ label_key | t }}</span>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.compare_column",
+  "settings": []
+}
+{% endschema %}

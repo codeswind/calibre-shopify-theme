@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "guide": {
+      "type": "size-guide",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Find your case size",
+        "text": "<p>Case diameter is only half the story. What matters is whether the lugs sit inside the top of your wrist. Try each size on your own wrist below.</p>",
+        "sizes": "36/43, 38/45, 40/47, 42/49, 44/51"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "a": {
+          "type": "question",
+          "settings": {
+            "question": "What is lug to lug?",
+            "answer": "<p>The distance from the tip of the top lugs to the tip of the bottom lugs. If it's longer than the flat top of your wrist, the watch overhangs.</p>"
+          }
+        },
+        "b": {
+          "type": "question",
+          "settings": {
+            "question": "Does thickness matter?",
+            "answer": "<p>Yes, for cuffs. Under 10 mm slides under a shirt sleeve easily; 12 mm and above suits a sports watch.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "heading": "Fit questions",
+        "structured_data": true
+      }
+    }
+  },
+  "order": [
+    "guide",
+    "faq"
+  ]
+}

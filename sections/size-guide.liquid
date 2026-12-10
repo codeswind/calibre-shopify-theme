@@ -1,0 +1,180 @@
+{%- liquid
+  assign sizes = section.settings.sizes | split: ','
+  assign first = sizes | first | strip | split: '/'
+  assign first_case = first | first | plus: 0
+  assign first_lugs = first | last | plus: 0
+-%}
+
+<div class="size-guide color-{{ section.settings.color_scheme }} full-width">
+  <div class="size-guide__inner section-spacing">
+    <div class="size-guide__intro">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="rte size-guide__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      <h3 class="h4 size-guide__subheading">{{ 'sections.size_guide.measure_title' | t }}</h3>
+      <ol class="size-guide__measure">
+        <li>{{ 'sections.size_guide.measure_1' | t }}</li>
+        <li>{{ 'sections.size_guide.measure_2' | t }}</li>
+        <li>{{ 'sections.size_guide.measure_3' | t }}</li>
+      </ol>
+    </div>
+
+    <size-guide class="size-guide__tool">
+      <fieldset class="size-guide__sizes">
+        <legend class="field__label">{{ 'sections.size_guide.case_size' | t }}</legend>
+        <div class="chips">
+          {%- for size in sizes -%}
+            {%- assign pair = size | strip | split: '/' -%}
+            <label class="chip">
+              <input
+                type="radio"
+                name="SizeGuide-{{ section.id }}"
+                value="{{ pair | first }}"
+                data-case="{{ pair | first }}"
+                data-lugs="{{ pair | last }}"
+                {% if forloop.first %}checked{% endif %}
+              >
+              <span>{{ 'sections.size_guide.mm' | t: size: pair.first }}</span>
+            </label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+      {% render 'wrist-fit', case_mm: first_case, lugs_mm: first_lugs %}
+    </size-guide>
+
+    <div class="size-guide__table-wrap">
+      <table class="size-guide__table">
+        <caption class="visually-hidden">{{ 'sections.size_guide.table_caption' | t }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'sections.size_guide.wrist' | t }}</th>
+            <th scope="col">{{ 'sections.size_guide.suggested' | t }}</th>
+          </tr>
+        </thead>
+        <tbody class="tabular">
+          <tr><td>14–15.5 cm</td><td>34–37 mm</td></tr>
+          <tr><td>15.5–17 cm</td><td>36–39 mm</td></tr>
+          <tr><td>17–18.5 cm</td><td>38–41 mm</td></tr>
+          <tr><td>18.5–20 cm</td><td>40–43 mm</td></tr>
+          <tr><td>20+ cm</td><td>42 mm +</td></tr>
+        </tbody>
+      </table>
+      <p class="text-subtle size-guide__note">{{ 'sections.size_guide.note' | t }}</p>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .size-guide__inner {
+    display: grid;
+    gap: 3rem;
+    width: min(100% - 2 * var(--page-margin), var(--page-width));
+    margin-inline: auto;
+  }
+
+  .size-guide__text {
+    margin-top: 1rem;
+    max-width: 32rem;
+    line-height: 1.65;
+  }
+
+  .size-guide__subheading {
+    margin-top: 2rem;
+  }
+
+  .size-guide__measure {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+    padding-left: 1.2rem;
+    line-height: 1.6;
+  }
+
+  .size-guide__tool {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .size-guide__sizes {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .size-guide__sizes legend {
+    margin-bottom: 0.6rem;
+  }
+
+  .size-guide__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .size-guide__table th,
+  .size-guide__table td {
+    padding: 0.75rem 0;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .size-guide__table th {
+    font-weight: 500;
+  }
+
+  .size-guide__note {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+  }
+
+  @media screen and (min-width: 990px) {
+    .size-guide__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      column-gap: 5rem;
+    }
+
+    .size-guide__table-wrap {
+      grid-column: 1 / -1;
+      max-width: 36rem;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  /** Trying a case size redraws the same watch on the shopper's wrist. */
+  class SizeGuide extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener('change', (event) => {
+        const radio = event.target.closest('input[data-case]');
+        if (!radio) return;
+        this.querySelector('wrist-fit')?.setWatch(Number(radio.dataset.case), Number(radio.dataset.lugs));
+      });
+    }
+  }
+  if (!customElements.get('size-guide')) customElements.define('size-guide', SizeGuide);
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:general.size_guide",
+  "tag": "section",
+  "class": "section-size-guide",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading", "default": "Find your case size" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" },
+    {
+      "type": "text",
+      "id": "sizes",
+      "label": "t:labels.case_sizes",
+      "info": "t:info.case_sizes",
+      "default": "36/43, 38/45, 40/47, 42/49, 44/51"
+    }
+  ],
+  "presets": [{ "name": "t:general.size_guide" }]
+}
+{% endschema %}

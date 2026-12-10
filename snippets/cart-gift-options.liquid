@@ -1,0 +1,129 @@
+{% doc %}
+  Gift presentation option for the whole order, saved as cart attributes
+  ("Gift presentation" and "Gift message") so they appear on the order in admin.
+
+  Saves straight to /cart/update.js without re-rendering the cart: attributes do not
+  change totals, and re-rendering would steal focus from the shopper mid-typing.
+
+  @param {string} id_prefix - Makes ids unique when the drawer and the cart page are both on the page
+
+  @example
+  {% render 'cart-gift-options', id_prefix: 'Drawer' %}
+{% enddoc %}
+
+{%- if settings.gift_wrap -%}
+  {%- liquid
+    assign uid = id_prefix | append: '-Gift'
+    assign is_gift = false
+    if cart.attributes['Gift presentation'] == 'Yes'
+      assign is_gift = true
+    endif
+  -%}
+  <gift-options class="gift-options">
+    <label class="gift-options__toggle">
+      <input type="checkbox" data-gift-toggle aria-controls="{{ uid }}-message-wrap" {% if is_gift %}checked{% endif %}>
+      <span>{{ settings.gift_wrap_label | escape }}</span>
+    </label>
+    <div class="gift-options__message" id="{{ uid }}-message-wrap" {% unless is_gift %}hidden{% endunless %}>
+      <label class="field__label" for="{{ uid }}-message">{{ 'cart.gift.message' | t }}</label>
+      <textarea
+        class="field__input"
+        id="{{ uid }}-message"
+        rows="3"
+        maxlength="200"
+        data-gift-message
+      >{{ cart.attributes['Gift message'] | escape }}</textarea>
+      <p class="text-subtle gift-options__hint">{{ 'cart.gift.hint' | t }}</p>
+    </div>
+    <p class="gift-options__status text-subtle" role="status" data-gift-status></p>
+    <script type="application/json" data-gift-strings>
+      { "saved": {{ 'cart.gift.saved_html' | t | json }} }
+    </script>
+  </gift-options>
+{%- endif -%}
+
+{% stylesheet %}
+  .gift-options {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .gift-options__toggle {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .gift-options__toggle input {
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: var(--color-foreground);
+  }
+
+  .gift-options__message {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .gift-options__message[hidden] {
+    display: none;
+  }
+
+  .gift-options__message textarea {
+    resize: vertical;
+    min-height: 4.5rem;
+  }
+
+  .gift-options__hint,
+  .gift-options__status {
+    margin: 0;
+    font-size: 0.82rem;
+  }
+
+  .gift-options__status:empty {
+    display: none;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class GiftOptions extends HTMLElement {
+    connectedCallback() {
+      this.toggle = this.querySelector('[data-gift-toggle]');
+      this.message = this.querySelector('[data-gift-message]');
+      this.wrap = this.querySelector('.gift-options__message');
+      this.status = this.querySelector('[data-gift-status]');
+      this.strings = JSON.parse(this.querySelector('[data-gift-strings]').textContent);
+
+      this.toggle.addEventListener('change', () => {
+        this.wrap.hidden = !this.toggle.checked;
+        this.save();
+      });
+      // Save when the shopper leaves the field, not on every keystroke
+      this.message.addEventListener('change', () => this.save());
+    }
+
+    async save() {
+      const attributes = {
+        'Gift presentation': this.toggle.checked ? 'Yes' : '',
+        'Gift message': this.toggle.checked ? this.message.value.trim() : '',
+      };
+      try {
+        const response = await fetch(`${window.Calibre.routes.cart_update_url}.js`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ attributes }),
+        });
+        if (!response.ok) throw new Error(response.statusText);
+        window.Calibre.cart = await response.json();
+        this.status.textContent = this.strings.saved;
+        clearTimeout(this.statusTimer);
+        this.statusTimer = setTimeout(() => (this.status.textContent = ''), 2500);
+      } catch {
+        this.status.textContent = window.Calibre.strings.cartError;
+      }
+    }
+  }
+
+  if (!customElements.get('gift-options')) customElements.define('gift-options', GiftOptions);
+{% endjavascript %}

@@ -1,0 +1,76 @@
+{% doc %}
+  "Notify me when available" for a sold-out variant. Sends the request through
+  Shopify's contact form, so it reaches the store's inbox without an app; the
+  message names the exact product, variant and SKU.
+
+  @param {product} product - The product
+  @param {variant} variant - The sold-out variant
+
+  @example
+  {% render 'back-in-stock', product: product, variant: product.selected_or_first_available_variant %}
+{% enddoc %}
+
+{%- liquid
+  assign form_id = 'BackInStock-' | append: product.id
+  assign variant_name = product.title
+  unless product.has_only_default_variant
+    assign variant_name = product.title | append: ' – ' | append: variant.title
+  endunless
+-%}
+
+<div class="back-in-stock">
+  {%- form 'contact', id: form_id, class: 'back-in-stock__form' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="back-in-stock__done" role="status">{{ 'products.notify.done' | t }}</p>
+    {%- else -%}
+      <p class="back-in-stock__title">{{ 'products.notify.title' | t }}</p>
+      <p class="text-subtle back-in-stock__text">{{ 'products.notify.text' | t }}</p>
+      <input type="hidden" name="contact[Request]" value="{{ 'products.notify.request' | t }}">
+      <input type="hidden" name="contact[Product]" value="{{ variant_name | escape }}">
+      <input type="hidden" name="contact[SKU]" value="{{ variant.sku | escape }}">
+      <input type="hidden" name="contact[body]" value="{{ 'products.notify.body' | t: product: variant_name | escape }}">
+      <div class="back-in-stock__row">
+        <label class="visually-hidden" for="{{ form_id }}-email">{{ 'products.notify.email' | t }}</label>
+        <input class="field__input" id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ 'products.notify.email' | t }}">
+        <button class="button" type="submit">{{ 'products.notify.submit' | t }}</button>
+      </div>
+      {%- if form.errors -%}
+        <div class="back-in-stock__error" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endform -%}
+</div>
+
+{% stylesheet %}
+  .back-in-stock {
+    margin-top: 1.25rem;
+    padding: 1.25rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .back-in-stock__title {
+    font-family: var(--font-heading--family);
+    font-size: 1.4rem;
+    margin: 0;
+  }
+
+  .back-in-stock__text {
+    margin: 0.35rem 0 1rem;
+    font-size: 0.9rem;
+  }
+
+  .back-in-stock__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .back-in-stock__row .field__input {
+    flex: 1 1 14rem;
+  }
+
+  .back-in-stock__done {
+    margin: 0;
+  }
+{% endstylesheet %}

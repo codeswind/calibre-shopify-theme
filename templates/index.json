@@ -1,0 +1,152 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-watch",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Mechanical watches, regulated by hand",
+        "text": "<p>Every Halvard is assembled at a single bench in our atelier and tested for 21 days before it leaves us.</p>",
+        "button_label": "Explore the collection",
+        "button_link": "shopify://collections/all",
+        "button_2_label": "Book a private viewing",
+        "button_2_link": "/#private-viewing",
+        "dial_text": "HALVARD",
+        "dial_color": "#E3E4E2",
+        "dial_ink": "#1E2226",
+        "show_seconds": true,
+        "show_caption": true
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "The collection",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_view_all": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "movement": {
+      "type": "movement-explorer",
+      "blocks": {
+        "balance": {
+          "type": "part",
+          "settings": {
+            "title": "Balance wheel",
+            "text": "<p>Swings back and forth eight times a second. Its steady rhythm is what keeps the time, and the blue hairspring beneath it sets that rhythm.</p>",
+            "x": 38,
+            "y": 47
+          }
+        },
+        "rotor": {
+          "type": "part",
+          "settings": {
+            "title": "Winding rotor",
+            "text": "<p>Turns with every movement of your wrist and winds the mainspring. Finished with Côtes de Genève stripes, cut one by one.</p>",
+            "x": 60,
+            "y": 67
+          }
+        },
+        "jewels": {
+          "type": "part",
+          "settings": {
+            "title": "Ruby jewels",
+            "text": "<p>Synthetic rubies act as bearings where the wheels turn. They barely wear, which is why a serviced movement runs for generations.</p>",
+            "x": 66,
+            "y": 37
+          }
+        },
+        "screws": {
+          "type": "part",
+          "settings": {
+            "title": "Blued screws",
+            "text": "<p>Heated by hand until the steel turns this exact blue. It looks beautiful and protects the screw from corrosion.</p>",
+            "x": 29,
+            "y": 58
+          }
+        }
+      },
+      "block_order": [
+        "balance",
+        "rotor",
+        "jewels",
+        "screws"
+      ],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "fallback_asset": "demo-movement-detail.jpg",
+        "heading": "Turn it over",
+        "text": "<p>A sapphire caseback shows the AH-21 calibre at work. Select a part to see what it does.</p>"
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "heading": "One watchmaker, one watch",
+        "text": "<p>Each movement is assembled, regulated and cased by one watchmaker, who signs the inside of the caseback.</p>",
+        "button_label": "Inside the atelier",
+        "button_link": "/pages/atelier",
+        "fallback_asset": "photo-atelier-hands.jpg",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Sample review. Replace it with a real one from a customer.</p>",
+            "author": "Sample collector",
+            "detail": "Classique 38, Colombo"
+          }
+        },
+        "r2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Sample review. Replace it with a real one from a customer.</p>",
+            "author": "Sample collector",
+            "detail": "Plongeur 200, Geneva"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2"
+      ],
+      "settings": {
+        "heading": "From our collectors",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "viewing": {
+      "type": "appointment",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Book a private viewing",
+        "text": "<p>Try any watch on your own wrist with a watchmaker beside you. Viewings last 45 minutes and there is no obligation to buy.</p>",
+        "boutiques": "Colombo\nGeneva\nLondon"
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Recently viewed",
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured",
+    "movement",
+    "story",
+    "recent",
+    "reviews",
+    "viewing"
+  ]
+}

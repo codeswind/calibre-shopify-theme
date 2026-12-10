@@ -1,0 +1,161 @@
+{% comment %}
+  Journal listing. The newest article leads large; the rest follow in a grid.
+  Tags become filter chips (Shopify serves /blogs/<blog>/tagged/<tag> natively).
+{% endcomment %}
+
+<div class="journal section-spacing">
+  <header class="journal__header">
+    <h1>{{ blog.title | escape }}</h1>
+    {%- if blog.all_tags.size > 0 -%}
+      <nav class="chips journal__tags" aria-label="{{ 'blog.filter_label' | t }}">
+        <a class="chip" href="{{ blog.url }}" {% unless current_tags %}aria-current="page"{% endunless %}>{{ 'blog.all' | t }}</a>
+        {%- for tag in blog.all_tags -%}
+          <a class="chip" href="{{ blog.url }}/tagged/{{ tag | handleize }}" {% if current_tags contains tag %}aria-current="page"{% endif %}>{{ tag | escape }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </header>
+
+  {%- paginate blog.articles by section.settings.per_page -%}
+    <ul class="journal__grid" role="list">
+      {%- for article in blog.articles -%}
+        {%- liquid
+          assign lead = false
+          if forloop.first and paginate.current_page == 1
+            assign lead = true
+          endif
+          assign words = article.content | strip_html | split: ' ' | size
+          assign minutes = words | divided_by: 200 | at_least: 1
+        -%}
+        <li class="journal-card{% if lead %} journal-card--lead{% endif %}">
+          <a class="journal-card__media" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+            {%- if article.image -%}
+              {%- if lead -%}
+                {{ article.image | image_url: width: 1800 | image_tag: loading: 'eager', sizes: '(min-width: 990px) 66vw, 100vw', alt: '' }}
+              {%- else -%}
+                {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', alt: '' }}
+              {%- endif -%}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'journal-card__placeholder' }}
+            {%- endif -%}
+          </a>
+          <div class="journal-card__body">
+            <p class="journal-card__meta text-subtle">
+              {{ article.published_at | time_tag: format: 'date' }}
+              <span aria-hidden="true">/</span>
+              {{ 'blog.reading_time' | t: count: minutes }}
+            </p>
+            <h2 class="journal-card__title{% unless lead %} h3{% endunless %}">
+              <a href="{{ article.url }}">{{ article.title | escape }}</a>
+            </h2>
+            {%- if article.excerpt != blank -%}
+              <div class="journal-card__excerpt">{{ article.excerpt | strip_html | truncatewords: 32 }}</div>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- else -%}
+        <li class="journal__empty">{{ 'blog.empty' | t }}</li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if paginate.pages > 1 -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% stylesheet %}
+  .journal__header {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .journal__tags .chip[aria-current='page'] {
+    border-color: var(--color-foreground);
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .journal__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 3rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .journal-card {
+    position: relative;
+  }
+
+  .journal-card__media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+
+  .journal-card__media img,
+  .journal-card__placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+    transition: scale 0.6s ease;
+  }
+
+  .journal-card:hover .journal-card__media img {
+    scale: 1.03;
+  }
+
+  .journal-card__body {
+    padding-top: 1.1rem;
+  }
+
+  .journal-card__meta {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .journal-card__title a {
+    text-decoration: none;
+  }
+
+  /* Whole card is clickable through the title link */
+  .journal-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .journal-card__excerpt {
+    margin-top: 0.75rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-foreground) 75%, transparent);
+  }
+
+  @media screen and (min-width: 990px) {
+    .journal-card--lead {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: end;
+    }
+
+    .journal-card--lead .journal-card__media {
+      aspect-ratio: 16 / 10;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.blog",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "t:labels.products_per_page", "min": 4, "max": 24, "step": 1, "default": 10 }
+  ]
+}
+{% endschema %}

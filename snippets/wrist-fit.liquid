@@ -1,0 +1,237 @@
+{% doc %}
+  "How it fits": draws the watch to scale on a wrist of the shopper's size and
+  says whether the lugs sit inside the top of the wrist. The wrist size is
+  remembered (localStorage) so every watch page opens on the shopper's wrist.
+
+  Case diameter and lug-to-lug come from the same spec sources as watch-specs
+  (metafield `custom.case` / `custom.lug_to_lug`, or `spec_` tags).
+
+  @param {product} [product] - The watch (specs are read from it)
+  @param {number} [case_mm] - Case diameter, when there is no product (size guide)
+  @param {number} [lugs_mm] - Lug-to-lug length, when there is no product (size guide)
+
+  @example
+  {% render 'wrist-fit', product: product %}
+  {% render 'wrist-fit', case_mm: 40, lugs_mm: 47 %}
+{% enddoc %}
+
+{%- liquid
+  assign case_mm = case_mm | default: 0
+  assign lugs_mm = lugs_mm | default: 0
+  assign fit_keys = 'case,lug_to_lug' | split: ','
+  for key in fit_keys
+    if product == blank
+      break
+    endif
+    assign value = product.metafields.custom[key].value
+    if value == blank
+      assign prefix = 'spec_' | append: key | append: ':'
+      for tag in product.tags
+        assign head = tag | slice: 0, prefix.size
+        if head == prefix
+          assign value = tag | remove_first: prefix
+          break
+        endif
+      endfor
+    endif
+    assign number = value | split: ' ' | first | plus: 0
+    if key == 'case'
+      assign case_mm = number
+    else
+      assign lugs_mm = number
+    endif
+  endfor
+-%}
+
+{%- if case_mm > 0 and lugs_mm > 0 -%}
+  <wrist-fit class="wrist-fit" data-case="{{ case_mm }}" data-lugs="{{ lugs_mm }}">
+    <div class="wrist-fit__control">
+      <label class="field__label" for="WristSize-{{ product.id | default: section.id }}">{{ 'products.fit.wrist' | t }}</label>
+      <output class="wrist-fit__readout tabular" for="WristSize-{{ product.id | default: section.id }}" data-readout></output>
+    </div>
+    <input
+      class="wrist-fit__range"
+      type="range"
+      id="WristSize-{{ product.id | default: section.id }}"
+      min="13"
+      max="22"
+      step="0.5"
+      value="17"
+      data-wrist
+    >
+
+    {%- comment -%} 1 mm = 3 units. The arm runs left to right; lug-to-lug runs across the wrist. {%- endcomment -%}
+    <svg class="wrist-fit__drawing" viewBox="0 0 360 270" aria-hidden="true" focusable="false">
+      <rect class="wrist-fit__arm" x="-20" y="0" width="400" height="0" rx="40" data-arm/>
+      <rect class="wrist-fit__strap" x="0" y="-10" width="0" height="290" data-strap/>
+      <rect class="wrist-fit__lugs" x="0" y="0" width="0" height="0" rx="6" data-lugs/>
+      <circle class="wrist-fit__case" cx="180" cy="135" r="0" data-case/>
+      <circle class="wrist-fit__dial" cx="180" cy="135" r="0" data-dial/>
+      <line class="wrist-fit__edge" x1="0" x2="360" y1="0" y2="0" data-edge-top/>
+      <line class="wrist-fit__edge" x1="0" x2="360" y1="0" y2="0" data-edge-bottom/>
+    </svg>
+
+    <p class="wrist-fit__verdict" aria-live="polite" data-verdict></p>
+    <p class="wrist-fit__facts text-subtle tabular" data-facts></p>
+
+    <script type="application/json" data-fit-strings>
+      {
+        "readout": {{ 'products.fit.readout_html' | t: cm: '__CM__', inches: '__IN__' | json }},
+        "inside": {{ 'products.fit.inside_html' | t | json }},
+        "full": {{ 'products.fit.full_html' | t | json }},
+        "over": {{ 'products.fit.over_html' | t: mm: '__MM__' | json }},
+        "facts": {{ 'products.fit.facts_html' | t: lugs: '__LUGS__', wrist: '__WRIST__' | json }}
+      }
+    </script>
+  </wrist-fit>
+{%- endif -%}
+
+{% stylesheet %}
+  .wrist-fit {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .wrist-fit__control {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .wrist-fit__range {
+    width: 100%;
+    accent-color: var(--color-foreground);
+  }
+
+  .wrist-fit__drawing {
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    justify-self: center;
+  }
+
+  .wrist-fit__arm {
+    fill: color-mix(in srgb, var(--color-foreground) 9%, var(--color-background));
+    transition: y 0.25s ease, height 0.25s ease;
+  }
+
+  .wrist-fit__strap {
+    fill: color-mix(in srgb, var(--color-foreground) 70%, var(--color-background));
+  }
+
+  .wrist-fit__lugs,
+  .wrist-fit__case {
+    fill: #b9bec4;
+  }
+
+  .wrist-fit__dial {
+    fill: #e3e4e2;
+  }
+
+  .wrist-fit__edge {
+    stroke: var(--color-foreground);
+    stroke-opacity: 0.35;
+    stroke-dasharray: 4 4;
+    transition: y1 0.25s ease, y2 0.25s ease;
+  }
+
+  .wrist-fit__verdict {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+
+  .wrist-fit__facts {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class WristFit extends HTMLElement {
+    static STORAGE_KEY = 'calibre:wrist-cm';
+    static SCALE = 3; // SVG units per millimetre
+    static CENTER = 135;
+
+    connectedCallback() {
+      this.range = this.querySelector('[data-wrist]');
+      this.strings = JSON.parse(this.querySelector('[data-fit-strings]').textContent);
+      const saved = Number(localStorage.getItem(WristFit.STORAGE_KEY));
+      if (saved >= Number(this.range.min) && saved <= Number(this.range.max)) this.range.value = saved;
+      this.range.addEventListener('input', () => {
+        localStorage.setItem(WristFit.STORAGE_KEY, this.range.value);
+        this.render();
+      });
+      this.drawWatch();
+      this.render();
+    }
+
+    /** The flat top of the wrist, where lugs must sit, is roughly a third of its circumference. */
+    static wristWidthMm(circumferenceCm) {
+      return circumferenceCm * 10 * 0.33;
+    }
+
+    /**
+     * Turns lug-to-lug and wrist width (both mm) into one of three verdicts.
+     * 'inside': comfortable margin; 'full': fills the wrist edge to edge; 'over': lugs overhang.
+     */
+    static verdict(lugsMm, wristMm) {
+      const ratio = lugsMm / wristMm;
+      if (ratio <= 0.85) return 'inside';
+      if (ratio <= 1) return 'full';
+      return 'over';
+    }
+
+    /** Used by the size guide to try different case sizes on the same wrist. */
+    setWatch(caseMm, lugsMm) {
+      this.dataset.case = caseMm;
+      this.dataset.lugs = lugsMm;
+      this.drawWatch();
+      this.render();
+    }
+
+    drawWatch() {
+      const s = WristFit.SCALE;
+      const c = WristFit.CENTER;
+      const caseR = (Number(this.dataset.case) / 2) * s;
+      const lugs = Number(this.dataset.lugs) * s;
+      const lugWidth = caseR * 1.05;
+      this.set('[data-case]', { r: caseR });
+      this.set('[data-dial]', { r: caseR * 0.82 });
+      this.set('[data-lugs]', { x: 180 - lugWidth / 2, y: c - lugs / 2, width: lugWidth, height: lugs });
+      this.set('[data-strap]', { x: 180 - lugWidth * 0.42, width: lugWidth * 0.84 });
+    }
+
+    render() {
+      const cm = Number(this.range.value);
+      const wrist = WristFit.wristWidthMm(cm);
+      const lugs = Number(this.dataset.lugs);
+      const s = WristFit.SCALE;
+      const c = WristFit.CENTER;
+      const top = c - (wrist / 2) * s;
+      const bottom = c + (wrist / 2) * s;
+
+      this.set('[data-arm]', { y: top, height: bottom - top });
+      this.set('[data-edge-top]', { y1: top, y2: top });
+      this.set('[data-edge-bottom]', { y1: bottom, y2: bottom });
+
+      const inches = (cm / 2.54).toFixed(1);
+      this.querySelector('[data-readout]').textContent = this.strings.readout.replace('__CM__', cm).replace('__IN__', inches);
+
+      const verdict = WristFit.verdict(lugs, wrist);
+      const overhang = Math.round(lugs - wrist);
+      this.querySelector('[data-verdict]').textContent = this.strings[verdict].replace('__MM__', overhang);
+      this.querySelector('[data-facts]').textContent = this.strings.facts
+        .replace('__LUGS__', lugs)
+        .replace('__WRIST__', Math.round(wrist));
+    }
+
+    set(selector, attributes) {
+      const el = this.querySelector(selector);
+      for (const [name, value] of Object.entries(attributes)) el.setAttribute(name, String(value));
+    }
+  }
+
+  if (!customElements.get('wrist-fit')) customElements.define('wrist-fit', WristFit);
+{% endjavascript %}

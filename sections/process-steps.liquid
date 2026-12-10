@@ -1,0 +1,129 @@
+<div class="process color-{{ section.settings.color_scheme }} full-width">
+  <div class="process__inner section-spacing">
+    <div class="process__intro">
+      {%- if section.settings.heading != blank -%}
+        <h2>{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="rte process__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} An ordered list: these steps happen in this order, so the numbers carry meaning {%- endcomment -%}
+    <ol class="process__steps" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign fallback = block.settings.fallback_asset | strip -%}
+        <li class="process__step" {{ block.shopify_attributes }}>
+          <div class="process__media">
+            {%- if block.settings.image -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 90vw', alt: block.settings.image.alt }}
+            {%- elsif fallback != blank -%}
+              <img src="{{ fallback | asset_url }}" alt="" width="1200" height="1800" loading="lazy">
+            {%- endif -%}
+          </div>
+          <p class="process__number tabular" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>
+          <h3 class="process__title h4">{{ block.settings.title | escape }}</h3>
+          <div class="rte process__body">{{ block.settings.text }}</div>
+          {%- if block.settings.duration != blank -%}
+            <p class="process__duration text-subtle">{{ block.settings.duration | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</div>
+
+{% stylesheet %}
+  .process__inner {
+    width: min(100% - 2 * var(--page-margin), var(--page-width));
+    margin-inline: auto;
+  }
+
+  .process__intro {
+    max-width: 38rem;
+    margin-bottom: 3rem;
+  }
+
+  .process__text {
+    margin-top: 1rem;
+    line-height: 1.65;
+    color: color-mix(in srgb, var(--color-foreground) 78%, transparent);
+  }
+
+  .process__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 2.5rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .process__media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+
+  .process__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
+
+  .process__number {
+    margin: 1.25rem 0 0.25rem;
+    font-family: var(--font-heading--family);
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .process__body {
+    margin-top: 0.5rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-foreground) 78%, transparent);
+  }
+
+  .process__duration {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.process_steps",
+  "tag": "section",
+  "class": "section-process",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading", "default": "How a Halvard is made" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:general.step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "t:labels.image" },
+        { "type": "text", "id": "fallback_asset", "label": "t:labels.fallback_asset", "info": "t:info.fallback_asset" },
+        { "type": "text", "id": "title", "label": "t:labels.heading", "default": "Step" },
+        { "type": "richtext", "id": "text", "label": "t:labels.text" },
+        { "type": "text", "id": "duration", "label": "t:labels.duration" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.process_steps",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Assembly", "fallback_asset": "photo-atelier-hands.jpg" } },
+        { "type": "step", "settings": { "title": "Regulation", "fallback_asset": "photo-atelier-regulating.jpg" } },
+        { "type": "step", "settings": { "title": "Casing", "fallback_asset": "photo-atelier-screw.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

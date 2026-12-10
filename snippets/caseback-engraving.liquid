@@ -1,0 +1,224 @@
+{% doc %}
+  Caseback engraving personaliser. Adds `properties[Engraving]` and
+  `properties[Engraving style]` to the product form as line item properties,
+  with a live preview of the text set around the caseback.
+
+  The inputs live outside the form and join it through the `form` attribute,
+  so the shared product-buy-form snippet does not need to know about engraving.
+  They stay disabled until the shopper opts in, and disabled fields are never submitted.
+
+  @param {string} form_id - The id of the product form the inputs belong to
+  @param {string} section_id - Used to build unique ids
+  @param {number} [max] - Maximum characters (default 20)
+
+  @example
+  {% render 'caseback-engraving', form_id: 'ProductForm-main', section_id: section.id %}
+{% enddoc %}
+
+{%- liquid
+  assign max = max | default: 20
+  assign uid = 'Engraving-' | append: section_id
+-%}
+
+<caseback-engraving class="engraving">
+  <label class="engraving__toggle">
+    <input type="checkbox" data-engraving-toggle aria-controls="{{ uid }}" aria-expanded="false">
+    <span>{{ 'products.engraving.add' | t }}</span>
+    <span class="text-subtle">{{ 'products.engraving.complimentary' | t }}</span>
+  </label>
+
+  <div class="engraving__panel" id="{{ uid }}" hidden>
+    <svg class="engraving__preview" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="{{ uid }}-steel" cx=".35" cy=".3" r=".8">
+          <stop offset="0" stop-color="#f7f8f9"/>
+          <stop offset=".6" stop-color="#c5cad0"/>
+          <stop offset="1" stop-color="#8a9198"/>
+        </radialGradient>
+        <path id="{{ uid }}-arc" d="M48 160 A112 112 0 0 1 272 160"/>
+      </defs>
+      <circle cx="160" cy="160" r="150" fill="url(#{{ uid }}-steel)"/>
+      <circle cx="160" cy="160" r="150" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="2"/>
+      <circle cx="160" cy="160" r="86" fill="#1e2226"/>
+      <circle cx="160" cy="160" r="80" fill="#2c3238"/>
+      <g fill="none" stroke="#c9a45c" stroke-width="5">
+        <circle cx="130" cy="180" r="30"/>
+        <circle cx="190" cy="140" r="22"/>
+      </g>
+      <circle cx="160" cy="160" r="86" fill="#fff" opacity=".06"/>
+      <text class="engraving__text" data-engraving-preview text-anchor="middle">
+        <textPath href="#{{ uid }}-arc" startOffset="50%"></textPath>
+      </text>
+    </svg>
+
+    <div class="engraving__fields">
+      <label class="field__label" for="{{ uid }}-text">{{ 'products.engraving.text_label' | t }}</label>
+      <input
+        class="field__input"
+        id="{{ uid }}-text"
+        type="text"
+        name="properties[Engraving]"
+        form="{{ form_id }}"
+        maxlength="{{ max }}"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="{{ 'products.engraving.placeholder' | t }}"
+        aria-describedby="{{ uid }}-count {{ uid }}-note"
+        data-engraving-input
+        disabled
+      >
+      <p class="engraving__count text-subtle" id="{{ uid }}-count" aria-live="polite">
+        {{ 'products.engraving.remaining' | t: count: max }}
+      </p>
+
+      <fieldset class="engraving__styles">
+        <legend class="field__label">{{ 'products.engraving.style' | t }}</legend>
+        <label class="chip">
+          <input type="radio" name="properties[Engraving style]" value="Roman" form="{{ form_id }}" checked disabled data-engraving-style>
+          <span>{{ 'products.engraving.style_roman' | t }}</span>
+        </label>
+        <label class="chip">
+          <input type="radio" name="properties[Engraving style]" value="Italic" form="{{ form_id }}" disabled data-engraving-style>
+          <span>{{ 'products.engraving.style_italic' | t }}</span>
+        </label>
+      </fieldset>
+
+      <p class="text-subtle engraving__note" id="{{ uid }}-note">{{ 'products.engraving.note' | t }}</p>
+    </div>
+  </div>
+  <script type="application/json" data-engraving-strings>
+    {
+      "remaining": {{ 'products.engraving.remaining_html' | t: count: '__COUNT__' | json }}
+    }
+  </script>
+</caseback-engraving>
+
+{% stylesheet %}
+  .engraving {
+    display: block;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .engraving__toggle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+  }
+
+  .engraving__toggle input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-foreground);
+  }
+
+  .engraving__panel {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    margin-top: 1rem;
+  }
+
+  .engraving__panel[hidden] {
+    display: none;
+  }
+
+  .engraving__preview {
+    width: 100%;
+    height: auto;
+  }
+
+  .engraving__text {
+    font-family: var(--font-heading--family);
+    font-size: 27px;
+    letter-spacing: 2px;
+    fill: #3b4046;
+    /* A light top edge reads as a cut into the steel */
+    paint-order: stroke;
+    stroke: rgb(255 255 255 / 0.55);
+    stroke-width: 1px;
+  }
+
+  .engraving[data-style='Italic'] .engraving__text {
+    font-style: italic;
+    letter-spacing: 1px;
+  }
+
+  .engraving__fields {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .engraving__count,
+  .engraving__note {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  .engraving__styles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .engraving__styles legend {
+    margin-bottom: 0.4rem;
+  }
+
+  @media screen and (max-width: 480px) {
+    .engraving__panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .engraving__preview {
+      max-width: 11rem;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class CasebackEngraving extends HTMLElement {
+    // Characters an engraver can cut cleanly on a small caseback
+    static DISALLOWED = /[^A-Za-z0-9À-ÿ .,&'\-]/g;
+
+    connectedCallback() {
+      this.toggle = this.querySelector('[data-engraving-toggle]');
+      this.panel = this.querySelector('.engraving__panel');
+      this.input = this.querySelector('[data-engraving-input]');
+      this.styles = [...this.querySelectorAll('[data-engraving-style]')];
+      this.preview = this.querySelector('[data-engraving-preview] textPath');
+      this.count = this.querySelector('.engraving__count');
+      this.strings = JSON.parse(this.querySelector('[data-engraving-strings]').textContent);
+
+      this.toggle.addEventListener('change', () => this.setEnabled(this.toggle.checked));
+      this.input.addEventListener('input', () => this.update());
+      this.styles.forEach((radio) => radio.addEventListener('change', () => (this.dataset.style = radio.value)));
+    }
+
+    setEnabled(enabled) {
+      this.panel.hidden = !enabled;
+      this.toggle.setAttribute('aria-expanded', String(enabled));
+      // Disabled controls are left out of FormData, so an unticked box adds nothing to the order
+      [this.input, ...this.styles].forEach((field) => (field.disabled = !enabled));
+      if (enabled) this.input.focus();
+      this.update();
+    }
+
+    update() {
+      const clean = this.input.value.replace(CasebackEngraving.DISALLOWED, '');
+      if (clean !== this.input.value) this.input.value = clean;
+      this.preview.textContent = clean;
+      const left = this.input.maxLength - clean.length;
+      this.count.textContent = this.strings.remaining.replace('__COUNT__', left);
+    }
+  }
+
+  if (!customElements.get('caseback-engraving')) customElements.define('caseback-engraving', CasebackEngraving);
+{% endjavascript %}

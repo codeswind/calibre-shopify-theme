@@ -1,0 +1,292 @@
+{
+  "404": {
+    "title": "This page has stopped",
+    "not_found": "The link may be out of date, or the page has moved. Everything else is still keeping time.",
+    "back_to_shopping": "Browse the collection",
+    "watch_label": "A watch stopped at 4:04",
+    "search": "Search the shop"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "new_window": "(opens in a new window)"
+  },
+  "blog": {
+    "article_comments": "Comments",
+    "article_metadata_html": "{{ date }} by {{ author }}",
+    "comment_form_body": "Comment",
+    "comment_form_email": "Email",
+    "comment_form_name": "Name",
+    "comment_form_submit": "Post comment",
+    "comment_form_title": "Add a comment",
+    "filter_label": "Filter articles by topic",
+    "all": "All",
+    "reading_time": {
+      "one": "{{ count }} min read",
+      "other": "{{ count }} min read"
+    },
+    "empty": "No articles yet.",
+    "by_author": "By {{ author }}",
+    "comment_posted": "Thank you. Your comment will appear once it's approved.",
+    "related": "More from the journal"
+  },
+  "cart": {
+    "title": "Your cart",
+    "checkout": "Check out",
+    "continue_shopping": "Continue shopping",
+    "empty": "Your cart is empty",
+    "remove": "Remove",
+    "update": "Update",
+    "subtotal": "Subtotal",
+    "taxes_note": "Taxes and shipping are calculated at checkout.",
+    "view_cart": "View cart",
+    "note": "Order note",
+    "quantity_for": "Quantity for {{ title }}",
+    "increase": "Increase quantity for {{ title }}",
+    "decrease": "Decrease quantity for {{ title }}",
+    "free_shipping": {
+      "label": "Progress toward free shipping",
+      "remaining_html": "You're <strong>{{ amount }}</strong> away from free shipping",
+      "unlocked": "Your order ships free"
+    },
+    "error": "Something went wrong. Refresh the page and try again.",
+    "upsell_title": "Complete your setup",
+    "upsell_add": "Add",
+    "discount": {
+      "title": "Discount code",
+      "label": "Discount code",
+      "apply": "Apply",
+      "remove": "Remove discount {{ code }}",
+      "not_applicable": "This code doesn't apply to the items in your cart"
+    },
+    "gift": {
+      "message": "Message for the card",
+      "hint": "Handwritten by our team. Prices are never included in gift orders.",
+      "saved_html": "Saved"
+    }
+  },
+  "collections": {
+    "title": "Collections",
+    "view_all": "View all",
+    "empty": "No products match these filters",
+    "placeholder_title": "Collection name",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    }
+  },
+  "customers": {
+    "login": {
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "title": "Login"
+    }
+  },
+  "facets": {
+    "filter_and_sort": "Filter and sort",
+    "sort_by": "Sort by",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply filters",
+    "remove": "Remove filter",
+    "clear_all": "Clear all filters"
+  },
+  "footer": {
+    "country": "Country or region"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Add to Apple Wallet",
+    "card": "Gift card",
+    "expired": "This gift card has expired",
+    "expires_on": "Expires on {{ expires_on }}",
+    "use_at_checkout": "Use this gift card at checkout"
+  },
+  "header": {
+    "account": "Account",
+    "main_navigation": "Main navigation",
+    "open_menu": "Open menu"
+  },
+  "newsletter": {
+    "email": "Email address",
+    "subscribe": "Subscribe",
+    "success": "You're on the list. Watch your inbox for the next drop."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{ number }}"
+  },
+  "password": {
+    "title": "Opening soon",
+    "password": "Password",
+    "enter": "Enter",
+    "signup_label": "Be the first to know",
+    "signup_submit": "Notify me",
+    "signup_done": "Thank you. We'll write the day we open.",
+    "signup_error": "Enter a valid email address.",
+    "have_password": "Have a password? Enter the shop",
+    "wrong": "That password isn't right. Check it and try again."
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "gallery": "Product images",
+    "quantity": "Quantity",
+    "increase_quantity": "Increase quantity",
+    "decrease_quantity": "Decrease quantity",
+    "purchase_options": "Purchase options",
+    "one_time_purchase": "One-time purchase",
+    "taxes_included": "Taxes included. Shipping calculated at checkout.",
+    "taxes_excluded": "Shipping and taxes calculated at checkout.",
+    "placeholder_title": "Product name",
+    "price": {
+      "sale": "Sale",
+      "regular": "Regular price",
+      "from_html": "From {{ price }}"
+    },
+    "quick_view": "Quick view",
+    "quick_add": "Add",
+    "quick_add_named": "Add {{ title }} to cart",
+    "choose_options": "Choose",
+    "choose_options_named": "Choose options for {{ title }}",
+    "view_details": "View full details",
+    "zoom": "Open image in full screen",
+    "zoom_hint": "Click the image to zoom. Swipe or scroll for more.",
+    "colors_count": {
+      "one": "{{ count }} colour",
+      "other": "{{ count }} colours"
+    },
+    "specs": {
+      "group_movement": "Movement",
+      "group_case": "Case",
+      "group_details": "Details",
+      "movement": "Movement",
+      "calibre": "Calibre",
+      "power_reserve": "Power reserve",
+      "frequency": "Frequency",
+      "case": "Case diameter",
+      "thickness": "Thickness",
+      "lug_to_lug": "Lug to lug",
+      "lug_width": "Lug width",
+      "water": "Water resistance",
+      "crystal": "Crystal",
+      "case_material": "Material",
+      "complication": "Functions",
+      "edition": "Edition"
+    },
+    "engraving": {
+      "add": "Add a caseback engraving",
+      "complimentary": "Complimentary",
+      "text_label": "Engraving text",
+      "placeholder": "Initials or a date",
+      "remaining": "{{ count }} characters left",
+      "remaining_html": "{{ count }} characters left",
+      "style": "Lettering",
+      "style_roman": "Roman",
+      "style_italic": "Italic",
+      "note": "Engraved watches can't be returned. Allow two extra working days."
+    },
+    "fit": {
+      "wrist": "Your wrist",
+      "readout_html": "{{ cm }} cm ({{ inches }} in)",
+      "inside_html": "Sits comfortably inside your wrist",
+      "full_html": "Fills your wrist from edge to edge",
+      "over_html": "The lugs overhang your wrist by about {{ mm }} mm",
+      "facts_html": "Lug to lug {{ lugs }} mm. The top of your wrist is about {{ wrist }} mm across."
+    },
+    "compare": {
+      "add": "Compare",
+      "clear": "Clear",
+      "open": "Compare",
+      "title": "Compare watches",
+      "only_differences": "Only show differences",
+      "remove_html": "Remove {{ title }} from compare",
+      "need_two_html": "Add one more watch to compare",
+      "max_html": "You can compare up to {{ count }} watches",
+      "loading_html": "Loading watches…",
+      "error_html": "Couldn't load the comparison. Check your connection and try again.",
+      "no_specs_html": "These products don't have specifications to compare yet."
+    },
+    "notify": {
+      "title": "Tell me when it's back",
+      "text": "We'll email you once, as soon as this watch is available again.",
+      "request": "Back in stock request",
+      "body": "Please tell me when {{ product }} is available again.",
+      "email": "Email",
+      "submit": "Notify me",
+      "done": "Thank you. We'll email you as soon as it's back."
+    }
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search boards, wax and gear",
+    "submit": "Search",
+    "suggestions": "Suggestions",
+    "products": "Products",
+    "view_all": "See all results for “{{ terms }}”",
+    "empty_help": "Check the spelling or try a broader term, like “board” or “wax”.",
+    "no_results_html": "No results for “{{ terms }}”",
+    "results_for_html": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    }
+  },
+  "sections": {
+    "hero_watch": {
+      "local_time_html": "Set to your local time in {{ city }}",
+      "watch_label": "A Halvard automatic watch showing your local time",
+      "dial_movement": "AUTOMATIC"
+    },
+    "appointment": {
+      "success": "Thank you. A watchmaker will email you within one working day to confirm your viewing.",
+      "request_type": "Private viewing",
+      "name": "Name",
+      "email": "Email",
+      "date": "Preferred date",
+      "boutique": "Boutique",
+      "message": "Anything we should prepare?",
+      "message_placeholder": "A watch you'd like to try, or your wrist size",
+      "submit": "Request a viewing"
+    },
+    "size_guide": {
+      "measure_title": "How to measure your wrist",
+      "measure_1": "Wrap a soft tape measure, or a strip of paper, around your wrist just below the wrist bone.",
+      "measure_2": "Keep it snug but not tight, the way you like to wear a watch.",
+      "measure_3": "Read the measurement, or mark the paper and measure it flat.",
+      "case_size": "Case size",
+      "mm": "{{ size }} mm",
+      "table_caption": "Suggested case sizes by wrist circumference",
+      "wrist": "Wrist circumference",
+      "suggested": "Suggested case size",
+      "note": "A guide, not a rule. Plenty of people with smaller wrists love a 40 mm diver."
+    },
+    "locations": {
+      "directions": "Get directions"
+    },
+    "contact": {
+      "success": "Thank you. We'll reply within one working day.",
+      "phone": "Phone (optional)",
+      "topic": "Topic",
+      "message": "Message",
+      "submit": "Send message"
+    }
+  },
+  "wishlist": {
+    "title": "Saved watches",
+    "save": "Save",
+    "saved": "Saved",
+    "save_named": "Save {{ title }} to your wishlist",
+    "empty": "You haven't saved any watches yet. Tap the heart on any watch to keep it here.",
+    "browse": "Browse the collection",
+    "device_note": "Saved watches are kept on this device."
+  },
+  "general": {
+    "meta": {
+      "tagged": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    }
+  }
+}

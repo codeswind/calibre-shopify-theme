@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "g1": {
+          "type": "group",
+          "settings": {
+            "title": "Orders and delivery"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Two to four working days within Sri Lanka and five to seven internationally. Every watch ships insured and must be signed for.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>Yes, until it ships. Write to us and we'll update it. Engraved watches can't be changed once engraving has started.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer gift presentation?",
+            "answer": "<p>Yes. Choose gift presentation in your cart and add a message; we handwrite the card and never include prices.</p>"
+          }
+        },
+        "g2": {
+          "type": "group",
+          "settings": {
+            "title": "Your watch"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What does automatic mean?",
+            "answer": "<p>An automatic watch winds itself as you wear it. A rotor turns with your wrist and winds the mainspring, so you don't need a battery.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How accurate is a mechanical watch?",
+            "answer": "<p>Ours are regulated to −2/+4 seconds a day. A mechanical watch is less exact than quartz, and that tiny variation is part of its character.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "How often should it be serviced?",
+            "answer": "<p>Every five to seven years. The first full service is complimentary.</p>"
+          }
+        },
+        "g3": {
+          "type": "group",
+          "settings": {
+            "title": "Returns and warranty"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>Return any unworn watch within 30 days for a full refund. Engraved watches can't be returned.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "What does the warranty cover?",
+            "answer": "<p>Five years on the movement against manufacturing defects. It doesn't cover accidental damage, the crystal or the strap.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "q1",
+        "q2",
+        "q3",
+        "g2",
+        "q4",
+        "q5",
+        "q6",
+        "g3",
+        "q7",
+        "q8"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Questions, answered",
+        "text": "<p>Can't find what you need? Write to us and a watchmaker will reply within one working day.</p>",
+        "structured_data": true
+      }
+    }
+  },
+  "order": [
+    "faq"
+  ]
+}

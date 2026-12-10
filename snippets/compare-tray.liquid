@@ -1,0 +1,464 @@
+{% doc %}
+  Compare tray and dialog. Product cards with `show_compare` feed it through
+  [data-compare-toggle] checkboxes; the selection (up to three watches) is kept in
+  localStorage so it survives filtering, pagination and page loads.
+
+  Opening the dialog fetches each watch through the Section Rendering API
+  (section `compare-column`) and builds one accessible table from the columns.
+
+  @example
+  {% render 'compare-tray' %}
+{% enddoc %}
+
+<compare-tray class="compare-tray">
+  <div class="compare-tray__bar color-scheme-4" data-compare-bar hidden>
+    <ul class="compare-tray__items" data-compare-items></ul>
+    <p class="compare-tray__hint" data-compare-hint aria-live="polite"></p>
+    <div class="compare-tray__actions">
+      <button class="link-button" type="button" data-compare-clear>{{ 'products.compare.clear' | t }}</button>
+      <button class="button button--accent" type="button" data-compare-open>{{ 'products.compare.open' | t }}</button>
+    </div>
+  </div>
+
+  <template data-compare-item-template>
+    <li class="compare-tray__item">
+      <img alt="" width="48" height="48" loading="lazy">
+      <span class="compare-tray__name"></span>
+      <button class="icon-button compare-tray__remove" type="button" data-compare-remove>
+        {%- render 'icon', name: 'close' -%}
+      </button>
+    </li>
+  </template>
+
+  <dialog class="compare-dialog color-scheme-3" data-compare-dialog aria-labelledby="CompareDialogTitle">
+    <div class="compare-dialog__header">
+      <h2 class="h3" id="CompareDialogTitle">{{ 'products.compare.title' | t }}</h2>
+      <label class="compare-dialog__diff">
+        <input type="checkbox" data-compare-diff>
+        <span>{{ 'products.compare.only_differences' | t }}</span>
+      </label>
+      <button class="icon-button" type="button" data-close-dialog aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon', name: 'close' -%}
+      </button>
+    </div>
+    <div class="compare-dialog__body" data-compare-body aria-live="polite"></div>
+  </dialog>
+
+  <script type="application/json" data-compare-strings>
+    {
+      "remove": {{ 'products.compare.remove_html' | t: title: '__TITLE__' | json }},
+      "need_two": {{ 'products.compare.need_two_html' | t | json }},
+      "max": {{ 'products.compare.max_html' | t: count: 3 | json }},
+      "loading": {{ 'products.compare.loading_html' | t | json }},
+      "error": {{ 'products.compare.error_html' | t | json }},
+      "caption": {{ 'products.compare.title' | t | json }},
+      "no_specs": {{ 'products.compare.no_specs_html' | t | json }}
+    }
+  </script>
+</compare-tray>
+
+{% stylesheet %}
+  .compare-tray__bar {
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    bottom: 1rem;
+    translate: -50% 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    width: min(calc(100vw - 2rem), 52rem);
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.55);
+    animation: compare-in 0.3s ease;
+  }
+
+  .compare-tray__bar[hidden] {
+    display: none;
+  }
+
+  /* The product page has its own sticky buy bar at the bottom */
+  .template-product .compare-tray__bar {
+    display: none;
+  }
+
+  @keyframes compare-in {
+    from {
+      opacity: 0;
+      translate: -50% 1rem;
+    }
+  }
+
+  .compare-tray__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .compare-tray__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-right: 0.25rem;
+    background: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+  }
+
+  .compare-tray__item img {
+    width: 2.75rem;
+    height: 2.75rem;
+    object-fit: cover;
+    background: #fff;
+    mix-blend-mode: normal;
+  }
+
+  .compare-tray__name {
+    max-width: 9rem;
+    overflow: hidden;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .compare-tray__remove {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .compare-tray__hint {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+
+  .compare-tray__hint:empty {
+    display: none;
+  }
+
+  .compare-tray__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+  }
+
+  /* Phones: thumbnails only, one row, so the tray never covers the page */
+  @media screen and (max-width: 749px) {
+    .compare-tray__bar {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      padding: 0.5rem;
+    }
+
+    .compare-tray__items {
+      flex-wrap: nowrap;
+    }
+
+    .compare-tray__item {
+      position: relative;
+      padding: 0;
+    }
+
+    .compare-tray__name,
+    .compare-tray__hint,
+    .compare-tray__actions .link-button {
+      display: none;
+    }
+
+    .compare-tray__remove {
+      position: absolute;
+      top: -0.6rem;
+      right: -0.6rem;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      background: var(--color-foreground);
+      color: var(--color-background);
+    }
+
+    .compare-tray__remove .icon {
+      width: 0.7rem;
+      height: 0.7rem;
+    }
+  }
+
+  .compare-dialog {
+    margin: auto; /* the global reset removes the UA default that centres dialogs */
+    width: min(64rem, calc(100vw - 2rem));
+    max-height: min(90dvh, 52rem);
+    padding: 0;
+    border: 0;
+    color: var(--color-foreground);
+  }
+
+  .compare-dialog::backdrop {
+    background: rgb(15 17 20 / 0.55);
+  }
+
+  .compare-dialog__header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem 1rem 1rem 1.5rem;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .compare-dialog__header h2 {
+    margin-right: auto;
+  }
+
+  .compare-dialog__diff {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .compare-dialog__body {
+    padding: 0 1.5rem 1.5rem;
+    overflow-x: auto;
+  }
+
+  .compare-dialog__body[aria-busy='true'] {
+    padding-block: 3rem;
+    color: var(--color-subtle);
+  }
+
+  .compare-table {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 0.7rem 1rem 0.7rem 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .compare-table thead th {
+    border-bottom: 0;
+    font-weight: 400;
+  }
+
+  .compare-table thead img {
+    width: 100%;
+    max-width: 11rem;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    mix-blend-mode: var(--image-blend, multiply);
+  }
+
+  .compare-table__title {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-heading--family);
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  .compare-table tbody th {
+    width: 11rem;
+    font-weight: 400;
+    color: var(--color-subtle);
+  }
+
+  /* Rows where the watches differ carry the decision, so they get a quiet marker */
+  .compare-table tbody tr:not(.is-same) th::before {
+    content: '';
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .compare-dialog__body.only-differences tr.is-same {
+    display: none;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class CompareTray extends HTMLElement {
+    static STORAGE_KEY = 'calibre:compare';
+    static MAX = 3;
+
+    connectedCallback() {
+      this.bar = this.querySelector('[data-compare-bar]');
+      this.list = this.querySelector('[data-compare-items]');
+      this.template = this.querySelector('[data-compare-item-template]');
+      this.hint = this.querySelector('[data-compare-hint]');
+      this.openButton = this.querySelector('[data-compare-open]');
+      this.dialog = this.querySelector('[data-compare-dialog]');
+      this.body = this.querySelector('[data-compare-body]');
+      this.strings = JSON.parse(this.querySelector('[data-compare-strings]').textContent);
+      this.items = this.load();
+
+      document.addEventListener('change', (event) => this.onToggle(event));
+      this.addEventListener('click', (event) => this.onClick(event));
+      this.querySelector('[data-compare-diff]').addEventListener('change', (event) => {
+        this.body.classList.toggle('only-differences', event.target.checked);
+      });
+
+      // Filtering swaps product grids in place; keep their checkboxes in sync
+      new MutationObserver(() => this.syncCheckboxes()).observe(document.querySelector('main') ?? document.body, {
+        childList: true,
+        subtree: true,
+      });
+      this.render();
+    }
+
+    load() {
+      try {
+        const items = JSON.parse(localStorage.getItem(CompareTray.STORAGE_KEY));
+        return Array.isArray(items) ? items.slice(0, CompareTray.MAX) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    save() {
+      localStorage.setItem(CompareTray.STORAGE_KEY, JSON.stringify(this.items));
+    }
+
+    onToggle(event) {
+      const box = event.target.closest?.('[data-compare-toggle]');
+      if (!box) return;
+      const { handle, title, image } = box.dataset;
+      if (box.checked) {
+        if (this.items.length >= CompareTray.MAX) {
+          box.checked = false;
+          this.hint.textContent = this.strings.max;
+          return;
+        }
+        this.items.push({ handle, title, image });
+      } else {
+        this.items = this.items.filter((item) => item.handle !== handle);
+      }
+      this.save();
+      this.render();
+    }
+
+    onClick(event) {
+      const remove = event.target.closest('[data-compare-remove]');
+      if (remove) {
+        this.items = this.items.filter((item) => item.handle !== remove.dataset.handle);
+        this.save();
+        this.render();
+      } else if (event.target.closest('[data-compare-clear]')) {
+        this.items = [];
+        this.save();
+        this.render();
+      } else if (event.target.closest('[data-compare-open]')) {
+        this.open();
+      }
+    }
+
+    render() {
+      this.list.replaceChildren(
+        ...this.items.map((item) => {
+          const node = this.template.content.firstElementChild.cloneNode(true);
+          node.querySelector('img').src = item.image;
+          node.querySelector('.compare-tray__name').textContent = item.title;
+          const remove = node.querySelector('[data-compare-remove]');
+          remove.dataset.handle = item.handle;
+          remove.setAttribute('aria-label', this.strings.remove.replace('__TITLE__', item.title));
+          return node;
+        })
+      );
+      this.bar.hidden = this.items.length === 0;
+      this.openButton.disabled = this.items.length < 2;
+      this.hint.textContent = this.items.length === 1 ? this.strings.need_two : '';
+      this.syncCheckboxes();
+    }
+
+    syncCheckboxes() {
+      const chosen = new Set(this.items.map((item) => item.handle));
+      document.querySelectorAll('[data-compare-toggle]').forEach((box) => {
+        box.checked = chosen.has(box.dataset.handle);
+      });
+    }
+
+    async open() {
+      this.dialog.showModal();
+      this.body.setAttribute('aria-busy', 'true');
+      this.body.textContent = this.strings.loading;
+      const root = window.Calibre.routes.root.replace(/\/$/, '');
+      try {
+        const columns = await Promise.all(
+          this.items.map(async (item) => {
+            const response = await fetch(`${root}/products/${encodeURIComponent(item.handle)}?section_id=compare-column`);
+            if (!response.ok) throw new Error(response.statusText);
+            return window.Calibre.parseHtml(await response.text()).querySelector('[data-compare-product]');
+          })
+        );
+        this.body.replaceChildren(this.buildTable(columns.filter(Boolean)));
+      } catch {
+        this.body.textContent = this.strings.error;
+      } finally {
+        this.body.setAttribute('aria-busy', 'false');
+      }
+    }
+
+    buildTable(columns) {
+      const table = document.createElement('table');
+      table.className = 'compare-table';
+      table.createCaption().className = 'visually-hidden';
+      table.caption.textContent = this.strings.caption;
+
+      const headRow = table.createTHead().insertRow();
+      headRow.appendChild(document.createElement('td'));
+      for (const column of columns) {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        const link = column.querySelector('[data-compare-link]');
+        const title = document.createElement('span');
+        title.className = 'compare-table__title';
+        title.textContent = column.querySelector('[data-compare-title]').textContent.trim();
+        link.appendChild(title);
+        const price = document.createElement('span');
+        price.className = 'price';
+        price.textContent = column.querySelector('[data-compare-price]').textContent.trim();
+        th.append(link, price);
+        headRow.appendChild(th);
+      }
+
+      const body = table.createTBody();
+      for (const label of columns[0].querySelectorAll('[data-label]')) {
+        const key = label.dataset.label;
+        const values = columns.map((column) => column.querySelector(`[data-spec="${key}"]`)?.textContent.trim() || '–');
+        if (values.every((value) => value === '–')) continue;
+        const row = body.insertRow();
+        row.classList.toggle('is-same', new Set(values).size === 1);
+        const th = document.createElement('th');
+        th.scope = 'row';
+        th.textContent = label.textContent.trim();
+        row.appendChild(th);
+        values.forEach((value) => (row.insertCell().textContent = value));
+      }
+      if (!body.rows.length) {
+        const empty = body.insertRow().insertCell();
+        empty.colSpan = columns.length + 1;
+        empty.textContent = this.strings.no_specs;
+      }
+      return table;
+    }
+  }
+
+  if (!customElements.get('compare-tray')) customElements.define('compare-tray', CompareTray);
+{% endjavascript %}

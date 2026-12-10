@@ -1,0 +1,40 @@
+<div class="section-scheme color-{{ section.settings.color_scheme }} full-width">
+  <product-list class="product-list wishlist section-spacing" data-source="wishlist">
+    <h1 class="product-list__heading">{{ section.settings.heading | escape }}</h1>
+    <ul class="product-grid" style="--columns-desktop: 4; --columns-mobile: 2;" data-product-list-grid role="list"></ul>
+
+    <div class="wishlist__empty" data-product-list-empty hidden>
+      <p>{{ 'wishlist.empty' | t }}</p>
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'wishlist.browse' | t }}</a>
+    </div>
+    <p class="wishlist__note text-subtle">{{ 'wishlist.device_note' | t }}</p>
+  </product-list>
+</div>
+
+{% stylesheet %}
+  .wishlist__empty {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding-block: 2rem 3rem;
+    font-size: 1.1rem;
+  }
+
+  .wishlist__note {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.wishlist",
+  "tag": "section",
+  "class": "section-wishlist",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading", "default": "Saved watches" }
+  ],
+  "presets": [{ "name": "t:general.wishlist" }]
+}
+{% endschema %}

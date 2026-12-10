@@ -1,0 +1,115 @@
+{%- liquid
+  assign form_id = 'ContactForm-' | append: section.id
+  assign topics = section.settings.topics | newline_to_br | split: '<br />'
+-%}
+
+<div class="contact color-{{ section.settings.color_scheme }} full-width">
+  <div class="contact__inner section-spacing">
+    <div class="contact__intro">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="rte contact__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- form 'contact', id: form_id, class: 'contact__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="contact__success" role="status">{{ 'sections.contact.success' | t }}</p>
+      {%- else -%}
+        {%- if form.errors -%}
+          <div class="contact__errors" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="contact__field">
+          <label class="field__label" for="{{ form_id }}-name">{{ 'sections.appointment.name' | t }}</label>
+          <input class="field__input" id="{{ form_id }}-name" type="text" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}">
+        </div>
+        <div class="contact__field">
+          <label class="field__label" for="{{ form_id }}-email">{{ 'sections.appointment.email' | t }}</label>
+          <input class="field__input" id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}">
+        </div>
+        <div class="contact__field">
+          <label class="field__label" for="{{ form_id }}-phone">{{ 'sections.contact.phone' | t }}</label>
+          <input class="field__input" id="{{ form_id }}-phone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone | escape }}">
+        </div>
+        {%- if section.settings.topics != blank -%}
+          <div class="contact__field">
+            <label class="field__label" for="{{ form_id }}-topic">{{ 'sections.contact.topic' | t }}</label>
+            <select class="field__input" id="{{ form_id }}-topic" name="contact[Topic]">
+              {%- for topic in topics -%}
+                {%- assign name = topic | strip -%}
+                {%- if name != blank -%}<option>{{ name | escape }}</option>{%- endif -%}
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endif -%}
+        <div class="contact__field contact__field--wide">
+          <label class="field__label" for="{{ form_id }}-message">{{ 'sections.contact.message' | t }}</label>
+          <textarea class="field__input" id="{{ form_id }}-message" name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea>
+        </div>
+        <div class="contact__field--wide">
+          <button class="button button--accent" type="submit">{{ 'sections.contact.submit' | t }}</button>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .contact__inner {
+    display: grid;
+    gap: 2.5rem;
+    width: min(100% - 2 * var(--page-margin), var(--page-width));
+    margin-inline: auto;
+  }
+
+  .contact__text {
+    margin-top: 1rem;
+    max-width: 28rem;
+    line-height: 1.65;
+  }
+
+  .contact__form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .contact__field {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .contact__field--wide,
+  .contact__success,
+  .contact__errors {
+    grid-column: 1 / -1;
+  }
+
+  .contact__success {
+    font-family: var(--font-heading--family);
+    font-size: 1.6rem;
+  }
+
+  @media screen and (min-width: 990px) {
+    .contact__inner {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.contact_form",
+  "tag": "section",
+  "class": "section-contact",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading", "default": "Write to us" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" },
+    { "type": "textarea", "id": "topics", "label": "t:labels.topics", "info": "t:info.boutiques", "default": "An order\nService or repair\nA watch I'm considering\nSomething else" }
+  ],
+  "presets": [{ "name": "t:general.contact_form" }]
+}
+{% endschema %}

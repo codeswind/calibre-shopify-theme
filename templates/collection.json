@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "main": {
+      "type": "collection",
+      "settings": {},
+      "blocks": {
+        "tile": {
+          "type": "tile",
+          "settings": {
+            "position": 4,
+            "color_scheme": "scheme-4",
+            "fallback_asset": "photo-atelier-regulating.jpg",
+            "heading": "Regulated in six positions",
+            "text": "<p>Every movement is adjusted by hand until it runs within −2/+4 seconds a day.</p>",
+            "link": "/pages/atelier",
+            "link_label": "Inside the atelier"
+          }
+        }
+      },
+      "block_order": [
+        "tile"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

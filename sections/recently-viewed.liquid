@@ -1,0 +1,33 @@
+{%- liquid
+  assign exclude = ''
+  if product
+    assign exclude = product.handle
+  endif
+-%}
+
+<div class="section-scheme color-{{ section.settings.color_scheme }} full-width">
+  <product-list
+    class="product-list section-spacing"
+    data-source="recent"
+    data-limit="{{ section.settings.limit }}"
+    data-exclude="{{ exclude }}"
+    data-hide-when-empty="true"
+  >
+    <h2 class="product-list__heading h3">{{ section.settings.heading | escape }}</h2>
+    <ul class="product-grid" style="--columns-desktop: {{ section.settings.limit }}; --columns-mobile: 2;" data-product-list-grid role="list"></ul>
+  </product-list>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.recently_viewed",
+  "tag": "section",
+  "class": "section-recently-viewed",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading", "default": "Recently viewed" },
+    { "type": "range", "id": "limit", "label": "t:labels.products_to_show", "min": 2, "max": 6, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "t:general.recently_viewed" }]
+}
+{% endschema %}

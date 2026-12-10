@@ -1,0 +1,27 @@
+{% doc %}
+  One checkbox row in a list filter.
+
+  @param {object} value - A filter_value from collection.filters / search.filters
+  @param {string} [label] - Display label (defaults to value.label); used to strip spec_ prefixes from tag filters
+
+  @example
+  {% render 'facet-value', value: value %}
+{% enddoc %}
+
+{%- assign disabled = false -%}
+{%- if value.count == 0 and value.active == false -%}
+  {%- assign disabled = true -%}
+{%- endif -%}
+<li>
+  <label class="facets__check{% if disabled %} is-disabled{% endif %}">
+    <input
+      type="checkbox"
+      name="{{ value.param_name }}"
+      value="{{ value.value | escape }}"
+      {% if value.active %}checked{% endif %}
+      {% if disabled %}disabled{% endif %}
+    >
+    <span>{{ label | default: value.label | escape }}</span>
+    <span class="text-subtle">({{ value.count }})</span>
+  </label>
+</li>

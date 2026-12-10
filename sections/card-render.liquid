@@ -1,0 +1,16 @@
+{%- comment -%}
+  Not placed on any template. <product-list> (wishlist, recently viewed) requests
+  /products/<handle>?section_id=card-render so remembered products render with the
+  exact same card markup as every other grid.
+{%- endcomment -%}
+
+<div data-card>
+  {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:general.card_render",
+  "settings": []
+}
+{% endschema %}

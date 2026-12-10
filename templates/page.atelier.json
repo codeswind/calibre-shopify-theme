@@ -1,0 +1,128 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "fallback_asset": "photo-bench-wide.jpg",
+        "focus": "center",
+        "height": "large",
+        "overlay": 55,
+        "heading": "One bench, one watchmaker, one watch",
+        "text": "<p>Halvard began in 2009 with two watchmakers and a single bench. We still build every watch the same way: start to finish, by one person.</p>"
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "fallback_asset": "photo-atelier-loupe.jpg",
+        "heading": "Why one person builds each watch",
+        "text": "<p>When a single watchmaker assembles, regulates and cases a movement, nothing is lost between hands. They know every adjustment they made, and they sign the inside of the caseback when they're satisfied.</p>",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "process": {
+      "type": "process-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Assembly",
+            "fallback_asset": "photo-atelier-hands.jpg",
+            "text": "<p>More than 180 parts are cleaned, inspected under the loupe and assembled by hand.</p>",
+            "duration": "About 2 days"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Regulation",
+            "fallback_asset": "photo-atelier-regulating.jpg",
+            "text": "<p>The balance is adjusted in six positions and three temperatures until it runs within −2/+4 seconds a day.</p>",
+            "duration": "About 1 day"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Casing",
+            "fallback_asset": "photo-atelier-screw.jpg",
+            "text": "<p>Dial and hands are fitted, the movement is cased and the crown sealed, then tested for water resistance.</p>",
+            "duration": "Half a day"
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "21 days of testing",
+            "fallback_asset": "photo-bench-tools.jpg",
+            "text": "<p>Every watch is worn on a winding machine for three weeks and checked daily before it's released.</p>",
+            "duration": "21 days"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "How a Halvard is made",
+        "text": "<p>Each watch takes about four working days at the bench, then three weeks of testing.</p>"
+      }
+    },
+    "movement": {
+      "type": "movement-explorer",
+      "blocks": {
+        "balance": {
+          "type": "part",
+          "settings": {
+            "title": "Balance wheel",
+            "text": "<p>Swings eight times a second. Its rhythm keeps the time.</p>",
+            "x": 38,
+            "y": 47
+          }
+        },
+        "rotor": {
+          "type": "part",
+          "settings": {
+            "title": "Winding rotor",
+            "text": "<p>Winds the mainspring with every movement of your wrist.</p>",
+            "x": 60,
+            "y": 67
+          }
+        }
+      },
+      "block_order": [
+        "balance",
+        "rotor"
+      ],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "fallback_asset": "demo-movement-detail.jpg",
+        "heading": "Our calibres",
+        "text": "<p>Three in-house movements: the AH-11 hand-wound, the AH-21 automatic and the AH-60 chronograph.</p>"
+      }
+    },
+    "viewing": {
+      "type": "appointment",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Visit the atelier",
+        "text": "<p>Watch a movement being regulated and try the collection on your wrist. Viewings last 45 minutes.</p>",
+        "boutiques": "Colombo\nGeneva\nLondon"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "story",
+    "process",
+    "movement",
+    "viewing"
+  ]
+}
