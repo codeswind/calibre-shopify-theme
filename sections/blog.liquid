@@ -29,14 +29,10 @@
         -%}
         <li class="journal-card{% if lead %} journal-card--lead{% endif %}">
           <a class="journal-card__media" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
-            {%- if article.image -%}
-              {%- if lead -%}
-                {{ article.image | image_url: width: 1800 | image_tag: loading: 'eager', sizes: '(min-width: 990px) 66vw, 100vw', alt: '' }}
-              {%- else -%}
-                {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', alt: '' }}
-              {%- endif -%}
+            {%- if lead -%}
+              {%- render 'journal-photo', article: article, width: 1800, loading: 'eager', sizes: '(min-width: 990px) 66vw, 100vw' -%}
             {%- else -%}
-              {{ 'lifestyle-1' | placeholder_svg_tag: 'journal-card__placeholder' }}
+              {%- render 'journal-photo', article: article, width: 900, sizes: '(min-width: 990px) 33vw, 100vw' -%}
             {%- endif -%}
           </a>
           <div class="journal-card__body">
@@ -97,8 +93,7 @@
     background: var(--color-surface);
   }
 
-  .journal-card__media img,
-  .journal-card__placeholder {
+  .journal-card__media img {
     width: 100%;
     height: 100%;
     object-fit: cover;

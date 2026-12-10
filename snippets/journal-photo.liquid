@@ -1,0 +1,33 @@
+{% doc %}
+  Renders a journal article's image, or one of the theme's atelier photos
+  when the article has none. The fallback is chosen from the article id,
+  so an article keeps the same photo on the blog, its own page and in
+  related-article lists.
+
+  @param {article} article - The article to show an image for
+  @param {number} width - The widest image size to request
+  @param {string} sizes - The sizes attribute for responsive images
+  @param {string} [loading] - 'eager' or 'lazy' (default 'lazy')
+  @param {string} [alt] - Alt text; decorative (empty) when omitted
+
+  @example
+  {% render 'journal-photo', article: article, width: 900, sizes: '33vw' %}
+{% enddoc %}
+
+{%- assign loading = loading | default: 'lazy' -%}
+{%- if article.image -%}
+  {{ article.image | image_url: width: width | image_tag: loading: loading, sizes: sizes, alt: alt }}
+{%- else -%}
+  {%- liquid
+    assign photos = 'photo-atelier-hands.jpg,photo-pocket-movement.jpg,photo-bench-tools.jpg,photo-atelier-loupe.jpg,photo-atelier-regulating.jpg,photo-bench-flatlay.jpg' | split: ','
+    assign pick = article.id | modulo: photos.size
+  -%}
+  <img
+    class="journal-photo--fallback"
+    src="{{ photos[pick] | asset_url }}"
+    alt="{{ alt | escape }}"
+    loading="{{ loading }}"
+    width="1200"
+    height="1800"
+  >
+{%- endif -%}

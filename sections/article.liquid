@@ -21,11 +21,9 @@
     {%- endif -%}
   </header>
 
-  {%- if article.image -%}
-    <div class="article__image">
-      {{ article.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 1200px) 1200px, 100vw', alt: article.image.alt }}
-    </div>
-  {%- endif -%}
+  <div class="article__image{% unless article.image %} article__image--fallback{% endunless %}">
+    {%- render 'journal-photo', article: article, width: 2400, loading: 'eager', sizes: '(min-width: 1200px) 1200px, 100vw', alt: article.image.alt -%}
+  </div>
 
   <div class="article__content rte">{{ article.content }}</div>
 
@@ -83,9 +81,7 @@
       {%- assign shown = shown | plus: 1 -%}
       <li class="related-article">
         <a href="{{ other.url }}">
-          {%- if other.image -%}
-            {{ other.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', alt: '' }}
-          {%- endif -%}
+          {%- render 'journal-photo', article: other, width: 800, sizes: '(min-width: 990px) 33vw, 100vw' -%}
           <span class="related-article__title h4">{{ other.title | escape }}</span>
         </a>
       </li>
@@ -128,6 +124,12 @@
     width: 100%;
     height: auto;
     mix-blend-mode: normal;
+  }
+
+  /* Theme photos are portrait; crop them to a wide band above the text */
+  .article__image--fallback img {
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
   }
 
   /* Long-form reading: larger type, generous leading, ~70 characters per line */

@@ -222,12 +222,12 @@
   },
   "search": {
     "title": "Search",
-    "placeholder": "Search boards, wax and gear",
+    "placeholder": "Search watches, straps and journal",
     "submit": "Search",
     "suggestions": "Suggestions",
     "products": "Products",
     "view_all": "See all results for “{{ terms }}”",
-    "empty_help": "Check the spelling or try a broader term, like “board” or “wax”.",
+    "empty_help": "Check the spelling or try a broader term, like “steel” or “hand-wound”.",
     "no_results_html": "No results for “{{ terms }}”",
     "results_for_html": {
       "one": "{{ count }} result for “{{ terms }}”",
