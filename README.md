@@ -65,7 +65,7 @@ shopify theme dev --store <your-store>.myshopify.com
 
 Then, in the Shopify admin:
 
-1. Import the demo watch catalogue (`calibre-products.csv`, generated in the companion `calibre-assets` folder) under **Products → Import**.
+1. Import the demo watch catalogue, [`sample-data/calibre-products.csv`](sample-data/), under **Products → Import**. Images download from this repo. If your store has more than one location, set stock afterwards: the [sample data notes](sample-data/README.md) explain why.
 2. Create an automated **Watches** collection (product tag is equal to `Watches`).
 3. Create the pages (Atelier, FAQ, Size guide, Care, Contact, Wishlist) and give each its matching template.
 4. In the **Search & Discovery** app, add a **Tag** filter so the Movement, Case and Complication groups appear.
@@ -73,6 +73,6 @@ Then, in the Shopify admin:
 ## Credits
 
 - Starting point: Shopify [Skeleton theme](https://github.com/Shopify/skeleton-theme), see `LICENSE.md`.
-- Workshop photography: [Tima Miroshnichenko on Pexels](https://www.pexels.com/photo/hands-fixing-watch-mechanism-8327870/) and other Pexels contributors, under the Pexels licence. The full list is in `calibre-assets/photos/CREDITS.md`.
+- Workshop photography: [Tima Miroshnichenko on Pexels](https://www.pexels.com/photo/hands-fixing-watch-mechanism-8327870/) and other Pexels contributors, under the Pexels licence. The full list is in [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md).
 - Product images are original SVG renders of fictional watches, so no real brand appears anywhere.
 - Typefaces: Cormorant and Jost, served by Shopify's font library.

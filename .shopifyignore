@@ -17,3 +17,4 @@
 # Repository-only files (README screenshots)
 docs/**
 README.md
+sample-data/**
