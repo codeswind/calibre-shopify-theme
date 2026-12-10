@@ -2,7 +2,7 @@
 
 Calibre is an Online Store 2.0 theme for **Atelier Halvard**, a fictional maker of hand-built mechanical watches. It started from Shopify's [Skeleton theme](https://github.com/Shopify/skeleton-theme), and every section a shopper sees was designed and written for this brand.
 
-It's a portfolio project. The aim was to show what a premium, custom Shopify build involves: interactive watch-specific tools, merchant-editable sections, and accessible, dependency-free JavaScript.
+It's a portfolio project. The aim was to show what a premium, custom Shopify build involves: interactive watch-specific tools, merchant-editable sections, and accessible, dependency-free JavaScript. It follows an earlier theme, [Snowline](https://github.com/codeswind/snowline-shopify-theme), built for a snowboard shop.
 
 ![Homepage with a live watch set to the visitor's local time](docs/screenshots/home.jpg)
 
