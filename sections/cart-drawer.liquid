@@ -89,6 +89,10 @@
     padding: 1rem 1.5rem;
     background: var(--color-muted);
   }
+  /* No threshold set: the meter renders nothing, so drop the empty band */
+  .cart-drawer__shipping:not(:has(.shipping-meter)) {
+    display: none;
+  }
   .cart-drawer__items,
   .cart-drawer__upsell {
     display: block;

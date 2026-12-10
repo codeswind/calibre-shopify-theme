@@ -86,7 +86,8 @@
     "faq_structured_data": "Helps search engines show your answers in results.",
     "case_sizes": "Case and lug-to-lug in mm, separated by commas, for example 38/45.",
     "tile_position": "Tiles appear on the first page only.",
-    "password_text": "Shown when the store has no password message (Preferences in admin)."
+    "password_text": "Shown when the store has no password message (Preferences in admin).",
+    "favicon": "Square image, at least 96 × 96 px. Leave empty to use the theme’s watch icon."
   },
   "labels": {
     "accent": "Accent",
@@ -179,7 +180,8 @@
     "show_hero_image": "Show collection image",
     "tile_position": "Show after product number",
     "always_show_password": "Always show password field",
-    "show_author": "Show author"
+    "show_author": "Show author",
+    "favicon": "Favicon"
   },
   "options": {
     "alignment": {

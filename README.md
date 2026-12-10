@@ -6,6 +6,12 @@ It's a portfolio project. The aim was to show what a premium, custom Shopify bui
 
 ![Homepage with a live watch set to the visitor's local time](docs/screenshots/home.jpg)
 
+## Demo
+
+The store is a Shopify development store, so it sits behind a password. This short walkthrough shows it in use: the live watch, filtering by movement, choosing a strap, a caseback engraving preview, the wrist-fit check and the cart drawer.
+
+![Walkthrough: live watch, movement filter, strap choice, engraving preview, wrist fit and cart drawer](docs/demo.gif)
+
 ## Highlights
 
 | Product page | On a phone |
@@ -32,7 +38,9 @@ It's a portfolio project. The aim was to show what a premium, custom Shopify bui
 
 ![Atelier page: page hero, process steps with workshop photos](docs/screenshots/atelier.jpg)
 
-**Every page designed.** Atelier, FAQ, size guide, care and service, contact with boutiques, journal (reading time, related articles), a 404 page with a watch stopped at 4:04, and a password page with a launch sign-up.
+**Every page designed.** Atelier, FAQ, size guide, care and service, contact with boutiques, journal (reading time, tag filters, related articles), a 404 page with a watch stopped at 4:04, and a password page with a launch sign-up. Journal articles without their own image get one of the workshop photos, chosen from the article id so it stays the same everywhere the article appears.
+
+![Journal: lead article with a workshop photo and Craft / Guides tag filters](docs/screenshots/journal.jpg)
 
 | 404 | Password page |
 |---|---|
@@ -45,6 +53,7 @@ It's a portfolio project. The aim was to show what a premium, custom Shopify bui
 - **Server-rendered fragments.** Quick view, compare columns and wishlist cards fetch HTML from Shopify's Section Rendering API (`?section_id=`), so cards look identical everywhere and there's no client-side templating.
 - **Specs from metafields, with a fallback.** Watch specs are read from `product.metafields.custom.*` first, then from `spec_<key>:<value>` tags, which is how the demo CSV imports them.
 - **Cart AJAX API.** The add-to-cart call nests `properties` correctly; flat `properties[...]` keys in a JSON body are dropped silently by the Cart API.
+- **Container queries in the cart.** Cart lines lay themselves out by the width of their list, not the viewport, so the same snippet fits the narrow drawer and the full cart page.
 - **Fully translatable.** Every string goes through `locales/en.default.json`, and editor labels through `en.default.schema.json`.
 - **Quality checks.** `shopify theme check` passes with 0 errors and 0 warnings. Pages were tested at 1440 px and 390 px with no sideways scrolling.
 
